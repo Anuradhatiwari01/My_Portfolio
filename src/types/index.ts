@@ -1,0 +1,54 @@
+/**
+ * Shared domain types for the portfolio. Keeping these separate from
+ * `data/` means the shape of the content is defined independently of any
+ * particular data file, so data/projects.ts, data/experience.ts, etc. all
+ * import from here instead of redeclaring shapes inline.
+ */
+
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: string; // react-icons component name, resolved where rendered
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  href?: string;
+  repoHref?: string;
+  imageSrc?: string;
+  featured?: boolean;
+}
+
+export interface TechStackItem {
+  label: string;
+  icon: string;
+}
+
+export interface Skill {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export interface TimelineEntry {
+  year: string;
+  title: string;
+  description: string;
+}
+
+export interface Article {
+  id: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  href: string;
+}

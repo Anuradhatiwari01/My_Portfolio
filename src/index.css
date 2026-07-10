@@ -1,0 +1,76 @@
+/* Self-hosted fonts (no external font CDN calls). Only the weights we
+   actually use are imported to keep the bundle lean. */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/geist-sans/500.css';
+@import '@fontsource/geist-sans/600.css';
+@import '@fontsource/geist-sans/700.css';
+
+@import 'tailwindcss';
+@import './styles/theme.css';
+
+/**
+ * global.css lives inside index.css (Vite's default entry) so there is
+ * exactly one CSS import in main.tsx. Base element defaults and
+ * accessibility rules live here; component-level styling should stay in
+ * Tailwind utility classes inside components, not in this file.
+ */
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* Accessible, visible focus states everywhere — never remove outline
+     without replacing it. Matches the accent color so it reads as
+     intentional rather than a browser default. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Respect reduced-motion preferences site-wide. Framer Motion components
+     should also check useReducedMotion(), but this is the CSS-level
+     backstop for anything animated outside of it. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+  }
+}
