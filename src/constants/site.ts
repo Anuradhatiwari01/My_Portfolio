@@ -12,8 +12,11 @@ export const SITE = {
   name: 'Your Name',
   role: 'Software Engineer',
   tagline: 'Building software that solves real problems.',
+  availability: 'Currently looking for Software Engineering Internships',
   email: 'you@example.com',
   location: 'India',
+  /** Swap for the real file once it's added to /public. */
+  resumeUrl: '/resume.pdf',
 };
 
 export const NAV_LINKS: NavLink[] = [

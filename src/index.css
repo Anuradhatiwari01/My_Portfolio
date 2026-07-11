@@ -24,6 +24,11 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
   }
 
   body {
@@ -32,6 +37,15 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* Anchor targets (nav links, e.g. #projects) land below the sticky
+     navbar instead of underneath it. */
+  [id] {
+    scroll-margin-top: calc(var(--nav-height) + 1rem);
   }
 
   h1,

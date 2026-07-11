@@ -65,6 +65,7 @@
   --spacing-section: 7rem; /* vertical rhythm between major sections */
   --spacing-section-sm: 4rem; /* mobile section spacing */
   --container-content: 72rem; /* max content width, matches Container.tsx */
+  --nav-height: 4.5rem; /* sticky navbar height — also used for scroll-margin below */
 
   /* ---------------------------------------------------------------------
    * Radius & shadow — kept small and consistent, no heavy elevation

@@ -1,12 +1,14 @@
 # components/layout
 
-Structural, site-wide components that wrap every page: `Header.tsx`,
-`Footer.tsx`, `Navbar.tsx`, `MobileMenu.tsx`.
+Structural, site-wide components that wrap every page. Built so far:
 
-Not built in Phase 1 (out of scope — see project brief: "no page sections
-yet"). This README exists so the folder is tracked by git and its purpose
-is documented ahead of Phase 2.
+- `Navbar.tsx` — sticky header, desktop nav links, resume button, theme
+  toggle trigger, mobile menu trigger.
+- `MobileNav.tsx` — full-screen nav overlay for < md breakpoints.
+- `ThemeToggle.tsx` — light/dark toggle.
+
+`Footer.tsx` is not built yet.
 
 Difference from `components/ui`: `ui/` holds generic, content-agnostic
-primitives (Button, Card...) reused *within* sections. `layout/` holds
-components that only ever appear once, arranging the page itself.
+primitives (Button, Card, Badge...) reused *within* sections. `layout/`
+holds components that only ever appear once, arranging the page itself.

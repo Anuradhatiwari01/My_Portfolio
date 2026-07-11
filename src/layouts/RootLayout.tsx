@@ -1,15 +1,14 @@
 import { Outlet } from 'react-router-dom';
+import { Navbar } from '@/components/layout';
 
 /**
- * Top-level page shell. Deliberately minimal for Phase 1: no Header,
- * Footer or nav content yet (those are page sections, out of scope here).
- * Its job right now is just background + full-height frame; Header/Footer
- * components will mount in components/layout and get added here in the
- * next phase.
+ * Top-level page shell: sticky Navbar + whatever the current route renders
+ * via <Outlet />. Footer isn't built yet — added here once it exists.
  */
 export function RootLayout() {
   return (
     <div className="bg-background text-body flex min-h-dvh flex-col">
+      <Navbar />
       <Outlet />
     </div>
   );
