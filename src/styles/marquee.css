@@ -1,0 +1,33 @@
+/**
+ * marquee.css
+ * -----------
+ * Continuous horizontal scroll powering components/ui/Marquee.tsx. A
+ * plain CSS keyframe animation rather than Framer Motion, deliberately:
+ * it loops forever and doesn't depend on a measured pixel width — the
+ * track's children are rendered twice back-to-back and animated exactly
+ * -50%, which loops seamlessly at any item count or screen size.
+ */
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll var(--marquee-duration, 34s) linear infinite;
+}
+
+.marquee-track[data-direction='reverse'] {
+  animation-direction: reverse;
+}
+
+.marquee-group:hover .marquee-track[data-pause-on-hover='true'] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

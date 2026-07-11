@@ -9,5 +9,11 @@ export type { CardProps } from './Card';
 
 export { Container } from './Container';
 
+export { Marquee } from './Marquee';
+export type { MarqueeProps } from './Marquee';
+
 export { SectionTitle } from './SectionTitle';
 export type { SectionTitleProps } from './SectionTitle';
+
+export { TechCard } from './TechCard';
+export type { TechCardProps } from './TechCard';
