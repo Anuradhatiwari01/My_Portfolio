@@ -1,37 +1,8 @@
-import type { IconType } from 'react-icons';
-import { FaAws, FaJava } from 'react-icons/fa';
-import {
-  SiDocker,
-  SiFastapi,
-  SiGit,
-  SiMongodb,
-  SiNextdotjs,
-  SiPostgresql,
-  SiPython,
-  SiReact,
-  SiSpringboot,
-  SiTailwindcss,
-} from 'react-icons/si';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Container, Marquee, SectionTitle, TechCard } from '@/components/ui';
 import { fadeInUp } from '@/animations/variants';
 import { TECH_STACK } from '@/data/techStack';
-
-/** Maps the `icon` string stored in data/techStack.ts to an actual component. */
-const ICONS: Record<string, IconType> = {
-  SiReact,
-  FaJava,
-  SiPython,
-  SiFastapi,
-  SiSpringboot,
-  SiDocker,
-  FaAws,
-  SiGit,
-  SiPostgresql,
-  SiMongodb,
-  SiTailwindcss,
-  SiNextdotjs,
-};
+import { TECH_ICONS } from '@/lib/techIcons';
 
 // Two rows scrolling in opposite directions at slightly different speeds
 // reads as deliberate rather than mechanical — a common touch in
@@ -75,14 +46,14 @@ export function Technology() {
       >
         <Marquee direction="forward" duration={32}>
           {ROW_ONE.map((tech) => {
-            const Icon = ICONS[tech.icon];
+            const Icon = TECH_ICONS[tech.icon];
             return <TechCard key={tech.label} icon={<Icon />} label={tech.label} />;
           })}
         </Marquee>
 
         <Marquee direction="reverse" duration={38}>
           {ROW_TWO.map((tech) => {
-            const Icon = ICONS[tech.icon];
+            const Icon = TECH_ICONS[tech.icon];
             return <TechCard key={tech.label} icon={<Icon />} label={tech.label} />;
           })}
         </Marquee>

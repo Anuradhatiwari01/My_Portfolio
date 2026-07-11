@@ -27,6 +27,21 @@ export interface Project {
   featured?: boolean;
 }
 
+export interface FeaturedProject {
+  name: string;
+  tagline: string;
+  problem: string;
+  solution: string;
+  architecture: string;
+  /** Short labels for a minimal, text-only system-flow line (e.g. "Client" -> "API" -> "Database"). */
+  architectureFlow: string[];
+  challenges: string;
+  learning: string;
+  techStack: TechStackItem[];
+  githubUrl: string;
+  liveUrl: string;
+}
+
 export interface TechStackItem {
   label: string;
   icon: string;
