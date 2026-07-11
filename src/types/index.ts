@@ -16,15 +16,18 @@ export interface SocialLink {
   icon: string; // react-icons component name, resolved where rendered
 }
 
+export type ProjectCategory = 'AI' | 'Frontend' | 'Backend' | 'Open Source';
+
 export interface Project {
   id: string;
   title: string;
   description: string;
+  category: ProjectCategory;
+  /** Tech stack chips shown on the card, e.g. ['React', 'Node.js']. */
   tags: string[];
-  href?: string;
-  repoHref?: string;
-  imageSrc?: string;
-  featured?: boolean;
+  githubUrl: string;
+  /** Omitted for projects without a public demo (e.g. CLI tools, libraries). */
+  liveUrl?: string;
 }
 
 export interface FeaturedProject {
