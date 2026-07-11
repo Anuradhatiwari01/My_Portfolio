@@ -4,6 +4,9 @@ export type { BadgeProps } from './Badge';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
 
+export { CalloutBanner } from './CalloutBanner';
+export type { CalloutBannerProps } from './CalloutBanner';
+
 export { Card } from './Card';
 export type { CardProps } from './Card';
 

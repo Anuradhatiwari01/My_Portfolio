@@ -13,6 +13,7 @@ export const SITE = {
   role: 'Software Engineer',
   tagline: 'Building software that solves real problems.',
   availability: 'Currently looking for Software Engineering Internships',
+  internshipCallout: "I'm actively looking for Software Engineering Internship opportunities.",
   email: 'you@example.com',
   location: 'India',
   /** Swap for the real file once it's added to /public. */
