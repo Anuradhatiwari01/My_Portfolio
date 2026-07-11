@@ -38,6 +38,11 @@ export interface Skill {
   icon: string;
 }
 
+export interface Principle {
+  title: string;
+  description: string;
+}
+
 export interface TimelineEntry {
   year: string;
   title: string;
