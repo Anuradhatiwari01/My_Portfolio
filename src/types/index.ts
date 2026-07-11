@@ -75,3 +75,20 @@ export interface Article {
   readTime: string;
   href: string;
 }
+
+export interface CodingStat {
+  id: string;
+  icon: string;
+  value: string;
+  label: string;
+  detail: string;
+  href: string;
+  linkLabel: string;
+}
+
+export interface CodingProfileLink {
+  label: string;
+  username: string;
+  icon: string;
+  href: string;
+}

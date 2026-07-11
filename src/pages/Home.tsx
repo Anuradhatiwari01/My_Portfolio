@@ -3,6 +3,7 @@ import {
   Experience,
   FeaturedProject,
   Hero,
+  ProblemSolving,
   Projects,
   Technology,
 } from '@/components/sections';
@@ -10,8 +11,8 @@ import {
 /**
  * Sections mount here in the same order as NAV_LINKS as they're built.
  * Built so far: Hero, About, Technology, FeaturedProject + Projects
- * (nav's "Projects" anchor), Experience. Remaining: Engineering, Writing,
- * Contact.
+ * (nav's "Projects" anchor), Experience, ProblemSolving. Remaining:
+ * Engineering, Writing, Contact.
  */
 export function Home() {
   return (
@@ -22,6 +23,7 @@ export function Home() {
       <FeaturedProject />
       <Projects />
       <Experience />
+      <ProblemSolving />
     </main>
   );
 }

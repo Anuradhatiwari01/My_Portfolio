@@ -21,11 +21,17 @@ export type { FilterTabsProps } from './FilterTabs';
 export { Marquee } from './Marquee';
 export type { MarqueeProps } from './Marquee';
 
+export { ProfileLinksCard } from './ProfileLinksCard';
+export type { ProfileLinkItem, ProfileLinksCardProps } from './ProfileLinksCard';
+
 export { ProjectCard } from './ProjectCard';
 export type { ProjectCardProps } from './ProjectCard';
 
 export { SectionTitle } from './SectionTitle';
 export type { SectionTitleProps } from './SectionTitle';
+
+export { StatCard } from './StatCard';
+export type { StatCardProps } from './StatCard';
 
 export { TechCard } from './TechCard';
 export type { TechCardProps } from './TechCard';
