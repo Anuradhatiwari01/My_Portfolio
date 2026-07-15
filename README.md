@@ -1,21 +1,32 @@
 # Personal Portfolio
 
-A modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS to showcase my projects, technical skills, engineering journey, and writing.
+A modern, responsive portfolio website designed and developed from scratch to showcase my projects, technical skills, engineering journey, and continuous learning.
 
-🌐 **Live Demo:** https://YOUR_VERCEL_URL
+🌐 **Live Website:** https://YOUR_VERCEL_URL
+
+---
+
+## Overview
+
+This portfolio is a reflection of how I approach software engineering.
+
+Rather than relying on heavy animations or template-based designs, I focused on building a clean, maintainable, and performance-oriented application with a strong emphasis on simplicity, accessibility, and reusable architecture.
+
+It serves as a central place to present my work, share my learning journey, and document the projects I build.
 
 ---
 
 ## Features
 
-- Clean, Apple-inspired UI
-- Fully responsive design
-- Project showcase with case study layout
+- Modern, Apple-inspired user interface
+- Fully responsive across devices
+- Reusable component-based architecture
+- Project showcase with detailed case studies
 - Engineering and learning journey
 - Technical writing section
-- Smooth, subtle animations
-- Accessible and performance-focused
-- Reusable component architecture
+- Smooth and subtle animations
+- Accessibility and performance focused
+- SEO-friendly structure
 
 ---
 
@@ -29,7 +40,7 @@ A modern, responsive portfolio website built with React, TypeScript, and Tailwin
 - Tailwind CSS
 - Framer Motion
 
-### Tools
+### Development Tools
 
 - Git
 - GitHub
@@ -58,80 +69,53 @@ src/
 
 ---
 
-## Getting Started
+## Why I Built This
 
-Clone the repository
+I wanted a portfolio that reflects my engineering mindset rather than simply displaying projects.
 
-```bash
-git clone https://github.com/YOUR_USERNAME/portfolio.git
-```
-
-Move into the project
-
-```bash
-cd portfolio
-```
-
-Install dependencies
-
-```bash
-npm install
-```
-
-Start the development server
-
-```bash
-npm run dev
-```
-
-Create a production build
-
-```bash
-npm run build
-```
-
-Preview the production build
-
-```bash
-npm run preview
-```
+The goal was to create a website that is clean, maintainable, scalable, and easy to navigate while providing a structured overview of my work, technical skills, and ongoing learning as a software engineer.
 
 ---
 
 ## Design Principles
 
-This portfolio focuses on:
+This portfolio was built with a focus on:
 
 - Simplicity
+- Maintainability
 - Performance
 - Accessibility
-- Maintainability
-- Responsive design
+- Responsive Design
+- Consistent User Experience
 
-The visual design is inspired by products from Apple, Linear, Vercel, and Stripe while maintaining its own identity.
+The visual style is inspired by products from Apple, Linear, Vercel, and Stripe while maintaining its own identity.
 
 ---
 
-## Roadmap
+## Future Improvements
 
-Planned improvements include:
+Planned enhancements include:
 
 - AI-powered Resume Analyzer integration
 - FastAPI backend
 - Dynamic blog system
-- Markdown support
-- Project search
-- Command palette
+- Markdown-based articles
+- Interactive project case studies
+- Command Palette
+- Search functionality
 - Visitor analytics
 
 ---
 
 ## Contact
 
-- Portfolio: https://YOUR_VERCEL_URL
-- LinkedIn: https://linkedin.com/in/YOUR_USERNAME
-- GitHub: https://github.com/YOUR_USERNAME
-- Email: YOUR_EMAIL
+Portfolio: https://YOUR_VERCEL_URL
+
+LinkedIn: https://linkedin.com/in/YOUR_USERNAME
+
+GitHub: https://github.com/YOUR_USERNAME
+
+Email: YOUR_EMAIL
 
 ---
 
