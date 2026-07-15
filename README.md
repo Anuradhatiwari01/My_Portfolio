@@ -1,137 +1,230 @@
-# Portfolio — Phase 1: Project Setup
+<div align="center">
 
-Production-quality scaffold for a software-engineer portfolio. This phase
-sets up tooling, design tokens and the four base UI components only — no
-page sections (Hero, About, Projects, etc.) have been built yet.
+# 🌐 Personal Portfolio
 
-## Stack
+### A modern, Apple-inspired Software Engineer Portfolio built with React, TypeScript & Tailwind CSS.
 
-React 19 · Vite · TypeScript · Tailwind CSS v4 · Framer Motion ·
-React Router · React Icons · ESLint (flat config) · Prettier
+Designed to showcase projects, engineering journey, technical writing, and problem-solving with a clean, minimal, and production-quality user experience.
 
-## Getting started
+[![Live Demo](https://img.shields.io/badge/Live-Demo-6F2149?style=for-the-badge)](YOUR_VERCEL_URL)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge)](https://github.com/YOUR_USERNAME/portfolio)
+[![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)](LICENSE)
+
+</div>
+
+---
+
+## 📸 Preview
+
+> Replace this section with a screenshot after completing the portfolio.
+
+![Portfolio Preview](./public/preview.png)
+
+---
+
+# ✨ About
+
+This portfolio is more than a personal website—it's a reflection of my engineering journey.
+
+Instead of focusing on flashy animations or trendy UI effects, the goal was to create a clean, premium, and engineering-first experience inspired by Apple's design philosophy.
+
+The portfolio highlights:
+
+- 💼 Featured projects with detailed case studies
+- 💻 Technical skills and technologies
+- 🧠 Problem-solving journey
+- 🌱 Continuous learning
+- 📝 Technical writing
+- 🚀 Open-source contributions
+- 📬 Contact information
+
+---
+
+# 🚀 Live Website
+
+🔗 **Portfolio:**  
+YOUR_VERCEL_URL
+
+---
+
+# 🛠 Tech Stack
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+
+### UI & Design
+
+- React Icons
+- Responsive Design
+- Apple-inspired Design System
+
+### Development Tools
+
+- Git
+- GitHub
+- Vercel
+- ESLint
+- Prettier
+
+---
+
+# 📂 Project Structure
+
+```text
+portfolio/
+│
+├── public/
+├── src/
+│   ├── assets/
+│   ├── animations/
+│   ├── components/
+│   ├── constants/
+│   ├── hooks/
+│   ├── layouts/
+│   ├── pages/
+│   ├── sections/
+│   ├── styles/
+│   ├── utils/
+│   └── main.tsx
+│
+├── package.json
+├── vite.config.ts
+└── README.md
+```
+
+---
+
+# 🎯 Features
+
+- ✅ Modern Apple-inspired UI
+- ✅ Fully Responsive Design
+- ✅ Minimal & Premium Layout
+- ✅ Reusable Component Architecture
+- ✅ Smooth Micro Animations
+- ✅ Project Showcase
+- ✅ Engineering Journey
+- ✅ Writing Section
+- ✅ Contact Section
+- ✅ SEO Ready
+- ✅ Accessibility Focused
+- ✅ Fast Performance
+- ✅ Production-ready Code Structure
+
+---
+
+# ⚡ Getting Started
+
+## Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/portfolio.git
+```
+
+Move into the project
+
+```bash
+cd portfolio
+```
+
+Install dependencies
 
 ```bash
 npm install
-npm run dev       # start dev server
-npm run build     # type-check + production build
-npm run lint       # ESLint
-npm run format     # Prettier — write
-npm run format:check
 ```
 
-## Folder structure & rationale
+Run locally
 
-```
-src/
-├── animations/     Shared Framer Motion variants (fadeInUp, staggerContainer...).
-│                   Centralized so every section uses the same easing/duration
-│                   vocabulary instead of re-inventing motion per component.
-│
-├── assets/         Static files imported directly into components.
-│   ├── images/     Photos, screenshots, OG image.
-│   ├── icons/      One-off custom SVGs not covered by react-icons.
-│   └── fonts/      Unused for now — fonts are self-hosted via @fontsource
-│                   npm packages (see src/index.css), kept for future
-│                   licensed/custom font files.
-│
-├── components/
-│   ├── ui/         Generic, content-agnostic primitives reused *within*
-│   │                sections: Button, Card, SectionTitle, Container.
-│   │                These never know about portfolio content.
-│   └── layout/     Structural, site-wide components (Header, Footer,
-│                   Navbar) that only appear once and arrange the page
-│                   itself. Empty in Phase 1 — see components/layout/README.md.
-│
-├── constants/      Static, non-fetched config: site identity, nav links,
-│                   social links, breakpoints. Distinguished from data/
-│                   because it's structural/site-wide, not per-section content.
-│
-├── data/           Typed content for sections (projects, experience,
-│                   articles...). Kept separate from components so content
-│                   can be edited without touching JSX, and typed against
-│                   shapes in types/.
-│
-├── hooks/          Reusable, non-visual logic (useMediaQuery,
-│                   useScrollPosition). Anything a component needs that
-│                   isn't styling or markup.
-│
-├── layouts/         Page-level shells that wrap routes via React Router's
-│                   <Outlet /> (RootLayout). Distinct from components/layout:
-│                   a layout composes layout components + <Outlet />, it
-│                   doesn't render its own header/footer markup directly.
-│
-├── lib/            Small framework-agnostic utilities, e.g. cn() for
-│                   merging Tailwind classes safely.
-│
-├── pages/          Route-level components (Home, NotFound). Compose
-│                   sections/data — Phase 1 ships only a placeholder Home
-│                   that showcases the design system.
-│
-├── styles/         theme.css — the single source of truth for design
-│                   tokens (color, type scale, spacing, radius, shadow,
-│                   breakpoints), written as a Tailwind v4 @theme block.
-│
-├── types/          Shared TypeScript interfaces (Project, NavLink,
-│                   SocialLink...) that data/ files import, so content
-│                   shape is defined once.
-│
-├── App.tsx         React Router route table.
-├── main.tsx        Entry point; imports index.css once.
-└── index.css        Font imports + `@import 'tailwindcss'` + theme.css +
-                    @layer base (resets, focus states, reduced-motion).
+```bash
+npm run dev
 ```
 
-## Design tokens
+Build production version
 
-Defined in `src/styles/theme.css` as a Tailwind v4 `@theme` block, so every
-token is automatically available as a utility class:
+```bash
+npm run build
+```
 
-| Token | Value | Utility examples |
-|---|---|---|
-| `--color-background` | `#FAFAF8` | `bg-background` |
-| `--color-surface` | `#FFFFFF` | `bg-surface` |
-| `--color-accent` | `#6F2149` | `bg-accent`, `text-accent`, `border-accent` |
-| `--color-accent-hover` | `#5A183B` | `hover:bg-accent-hover` |
-| `--color-accent-light` | `#F6EEF2` | `bg-accent-light` |
-| `--color-heading` | `#111827` | `text-heading` |
-| `--color-body` | `#4B5563` | `text-body` |
-| `--color-border` | `#E5E7EB` | `border-border` |
+Preview production build
 
-Type scale, spacing (`--spacing-section`), radius and shadow tokens follow
-the same pattern — see the file for the full list and comments.
+```bash
+npm run preview
+```
 
-## Dark mode (scaffolded, not active)
+---
 
-`theme.css` declares `@custom-variant dark (&:where(.dark, .dark *));` and a
-`.dark { ... }` override block with a full dark palette, but **no
-component uses `dark:` utilities yet** and nothing toggles the `.dark`
-class. This is intentional groundwork: when dark mode ships, it's a
-`ThemeProvider` adding one class to `<html>`, not a redesign.
+# 🎨 Design Philosophy
 
-## Base components (`components/ui`)
+The design is inspired by products that prioritize clarity, simplicity, and usability.
 
-- **`Button`** — `primary` / `secondary` / `ghost` variants, `sm` / `md` /
-  `lg` sizes, optional leading/trailing icon slot.
-- **`Card`** — boxed surface with optional `interactive` hover elevation;
-  used for skill tiles, project cards, stat tiles.
-- **`SectionTitle`** — eyebrow + heading + description block, `left` or
-  `center` aligned, used at the top of every future section.
-- **`Container`** — max-width + responsive gutter wrapper; polymorphic via
-  `as` prop (e.g. `as="section"`).
+Influences include:
 
-All four accept `className` and merge it safely via `cn()` (`lib/cn.ts`).
+- Apple
+- Linear
+- Vercel
+- Stripe
+- Notion
 
-## Accessibility defaults (`index.css` `@layer base`)
+Rather than relying on heavy visual effects, the portfolio emphasizes:
 
-- Visible `:focus-visible` outline in the accent color everywhere —
-  never removed without a replacement.
-- `prefers-reduced-motion: reduce` support at the CSS level as a backstop
-  for anything animated outside Framer Motion's own `useReducedMotion()`.
-- `border-color` defaulted globally so ad-hoc `border` utilities don't
-  need a color class every time.
+- Clean typography
+- Spacious layouts
+- Meaningful interactions
+- Performance
+- Accessibility
+- Maintainability
 
-## Not in scope for Phase 1
+---
 
-Header/Footer/Navbar, Hero and all other page sections, real copy/content,
-and dark-mode toggling are intentionally left for the next phase.
+# 📈 Future Improvements
+
+Planned enhancements include:
+
+- AI-powered Resume Analyzer integration
+- FastAPI backend
+- Dynamic blog system
+- Markdown support
+- CMS integration
+- Visitor analytics
+- Dark mode
+- Interactive project case studies
+- Command Palette
+- Search functionality
+
+---
+
+# 📬 Contact
+
+If you'd like to connect, collaborate, or discuss opportunities:
+
+- LinkedIn: https://linkedin.com/in/YOUR_USERNAME
+- GitHub: https://github.com/YOUR_USERNAME
+- Email: YOUR_EMAIL
+
+---
+
+# ⭐ Support
+
+If you like this project, consider giving it a ⭐ on GitHub.
+
+It helps support my work and motivates me to continue building and sharing projects.
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+<div align="center">
+
+### Built with ❤️ using React, TypeScript & Tailwind CSS
+
+**Designed & Developed by Anuradha Tiwari**
+
+</div>
