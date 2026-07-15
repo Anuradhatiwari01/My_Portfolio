@@ -111,9 +111,9 @@ Planned enhancements include:
 
 Portfolio: https://YOUR_VERCEL_URL
 
-LinkedIn:[https://linkedin.com/in/YOUR_USERNAME](https://www.linkedin.com/in/anuradha-tiwari2401/)
+LinkedIn:(https://www.linkedin.com/in/anuradha-tiwari2401/)
 
-GitHub: [https://github.com/YOUR_USERNAME](https://github.com/Anuradhatiwari01)
+GitHub: (https://github.com/Anuradhatiwari01)
 
 Email: anuradhatiwari2401@gmail.com
 
