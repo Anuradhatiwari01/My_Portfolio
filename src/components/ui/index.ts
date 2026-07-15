@@ -1,3 +1,6 @@
+export { ArticleCard } from './ArticleCard';
+export type { ArticleCardProps } from './ArticleCard';
+
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 

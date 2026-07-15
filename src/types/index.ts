@@ -74,6 +74,10 @@ export interface Article {
   date: string;
   readTime: string;
   href: string;
+  /** Small kicker label above the title, e.g. "Engineering", "Frontend". */
+  category: string;
+  /** Key into ARTICLE_ICONS (components/sections/Writing.tsx) for the placeholder thumbnail. */
+  thumbnailIcon: string;
 }
 
 export interface CodingStat {
