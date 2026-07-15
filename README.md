@@ -2,7 +2,7 @@
 
 A modern, responsive portfolio website designed and developed from scratch to showcase my projects, technical skills, engineering journey, and continuous learning.
 
-🌐 **Live Website:** https://YOUR_VERCEL_URL
+🌐 **Live Website:** https://portfolio-anuradhatiwari.vercel.app
 
 ---
 
@@ -109,7 +109,7 @@ Planned enhancements include:
 
 ## Contact
 
-Portfolio: https://YOUR_VERCEL_URL
+Portfolio: https://portfolio-anuradhatiwari.vercel.app
 
 LinkedIn:(https://www.linkedin.com/in/anuradha-tiwari2401/)
 
