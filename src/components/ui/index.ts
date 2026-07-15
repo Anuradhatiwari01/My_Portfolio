@@ -21,6 +21,9 @@ export type { DetailRowProps } from './DetailRow';
 export { FilterTabs } from './FilterTabs';
 export type { FilterTabsProps } from './FilterTabs';
 
+export { Input } from './Input';
+export type { InputProps } from './Input';
+
 export { Marquee } from './Marquee';
 export type { MarqueeProps } from './Marquee';
 
@@ -41,3 +44,6 @@ export type { TechCardProps } from './TechCard';
 
 export { Tag } from './Tag';
 export type { TagProps } from './Tag';
+
+export { Textarea } from './Textarea';
+export type { TextareaProps } from './Textarea';

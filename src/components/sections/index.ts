@@ -1,4 +1,5 @@
 export { About } from './About';
+export { Contact } from './Contact';
 export { Experience } from './Experience';
 export { FeaturedProject } from './FeaturedProject';
 export { Hero } from './Hero';

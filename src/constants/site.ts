@@ -16,6 +16,8 @@ export const SITE = {
   internshipCallout: "I'm actively looking for Software Engineering Internship opportunities.",
   email: 'you@example.com',
   location: 'India',
+  githubUrl: 'https://github.com/your-username',
+  linkedinUrl: 'https://linkedin.com/in/your-username',
   /** Swap for the real file once it's added to /public. */
   resumeUrl: '/resume.pdf',
 };
@@ -30,7 +32,7 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'LinkedIn', href: '#', icon: 'FiLinkedin' },
-  { label: 'GitHub', href: '#', icon: 'FiGithub' },
-  { label: 'Email', href: '#', icon: 'FiMail' },
+  { label: 'LinkedIn', href: SITE.linkedinUrl, icon: 'FiLinkedin' },
+  { label: 'GitHub', href: SITE.githubUrl, icon: 'FiGithub' },
+  { label: 'Email', href: `mailto:${SITE.email}`, icon: 'FiMail' },
 ];
