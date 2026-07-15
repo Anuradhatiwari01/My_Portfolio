@@ -111,11 +111,11 @@ Planned enhancements include:
 
 Portfolio: https://YOUR_VERCEL_URL
 
-LinkedIn: https://linkedin.com/in/YOUR_USERNAME
+LinkedIn:[https://linkedin.com/in/YOUR_USERNAME](https://www.linkedin.com/in/anuradha-tiwari2401/)
 
-GitHub: https://github.com/YOUR_USERNAME
+GitHub: [https://github.com/YOUR_USERNAME](https://github.com/Anuradhatiwari01)
 
-Email: YOUR_EMAIL
+Email: anuradhatiwari2401@gmail.com
 
 ---
 
