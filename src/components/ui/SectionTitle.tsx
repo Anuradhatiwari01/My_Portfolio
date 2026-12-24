@@ -34,7 +34,7 @@ export function SectionTitle({
       )}
     >
       {eyebrow && (
-        <span className="text-accent font-terminal text-xl tracking-wide">
+        <span className="text-accent font-mono text-sm font-bold tracking-[0.14em] uppercase">
           <span aria-hidden="true">&gt; </span>
           {eyebrow}
         </span>

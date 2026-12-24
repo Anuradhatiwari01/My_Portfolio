@@ -12,10 +12,7 @@ export function Skills() {
           <li key={group.label}>
             <Card className="grid grid-cols-1 items-center gap-5 md:grid-cols-[14rem_1fr]">
               <div className="flex items-baseline gap-3">
-                <span
-                  className="text-accent font-terminal text-5xl leading-none"
-                  aria-hidden="true"
-                >
+                <span className="text-accent font-mono text-4xl font-bold" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className="text-lg">

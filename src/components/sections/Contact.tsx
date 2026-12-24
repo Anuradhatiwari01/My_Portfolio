@@ -91,7 +91,7 @@ export function Contact() {
 
   return (
     <Section id="contact" eyebrow="Contact" title="Let's build something meaningful.">
-      <div className="grid max-w-4xl grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="text-heading flex flex-col gap-2 text-sm font-medium">

@@ -17,7 +17,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-xl">{project.title}</h3>
         {project.metric && (
-          <span className="text-accent font-terminal text-2xl">{project.metric}</span>
+          <span className="text-accent font-mono text-sm font-bold">{project.metric}</span>
         )}
       </div>
       <p className="text-body text-sm leading-relaxed">{project.description}</p>

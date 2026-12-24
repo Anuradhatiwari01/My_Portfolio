@@ -5,7 +5,6 @@
 @import '@fontsource/inter/600.css';
 @import '@fontsource/courier-prime/latin-400.css';
 @import '@fontsource/courier-prime/latin-700.css';
-@import '@fontsource/vt323/latin-400.css';
 
 @import 'tailwindcss';
 @import './styles/theme.css';
@@ -48,7 +47,7 @@
     scroll-margin-top: calc(var(--nav-height) + 1rem);
   }
 
-  /* Graph paper: two radial glows over a minor (24px) and major (120px) grid. */
+  /* Faint bit-grid over the whole page, with two soft glows. */
   body::before {
     content: '';
     position: fixed;
@@ -58,25 +57,21 @@
     background-image:
       radial-gradient(
         60rem 40rem at 85% 0%,
-        color-mix(in srgb, var(--color-accent) 16%, transparent),
+        color-mix(in srgb, var(--color-accent-2) 14%, transparent),
         transparent 70%
       ),
       radial-gradient(
-        50rem 40rem at 0% 70%,
-        color-mix(in srgb, var(--color-accent) 10%, transparent),
+        50rem 40rem at 0% 80%,
+        color-mix(in srgb, var(--color-accent) 9%, transparent),
         transparent 70%
       ),
-      linear-gradient(var(--color-grid-major) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid-major) 1px, transparent 1px),
       linear-gradient(var(--color-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
     background-size:
       auto,
       auto,
-      120px 120px,
-      120px 120px,
-      24px 24px,
-      24px 24px;
+      40px 40px,
+      40px 40px;
   }
 
   h1,
@@ -87,7 +82,7 @@
   h6 {
     color: var(--color-heading);
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
   }
 
