@@ -36,7 +36,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 h-(--nav-height) transition-[background-color,border-color] duration-200',
+        'sticky top-0 z-50 h-(--nav-height) font-mono transition-[background-color,border-color] duration-200',
         scrolled
           ? 'border-border bg-background/70 border-b backdrop-blur-md'
           : 'border-b border-transparent bg-transparent',

@@ -1,25 +1,40 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { PointerEvent } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import type { HTMLMotionProps } from 'framer-motion';
+import { EASE } from '@/animations/variants';
 import { cn } from '@/lib/cn';
 
-export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  children: ReactNode;
-  padding?: 'sm' | 'md' | 'lg';
+export interface CardProps extends HTMLMotionProps<'div'> {
+  padding?: 'none' | 'md' | 'lg';
 }
 
 const paddingStyles = {
-  sm: 'p-5',
+  none: '',
   md: 'p-6',
   lg: 'p-8',
 };
 
-/** Base glass surface for every boxed block on the page. */
-export function Card({ children, padding = 'md', className, ...props }: CardProps) {
+/** Feeds the cursor position to the CSS spotlight (see `spotlight` in theme.css). */
+function trackCursor(event: PointerEvent<HTMLDivElement>) {
+  const card = event.currentTarget;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--x', `${event.clientX - box.left}px`);
+  card.style.setProperty('--y', `${event.clientY - box.top}px`);
+}
+
+/** Every boxed block: glass surface, reveal on scroll, lift and spotlight on hover. */
+export function Card({ padding = 'md', className, ...props }: CardProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <div
-      className={cn('glass rounded-(--radius-lg)', paddingStyles[padding], className)}
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.5, ease: EASE }}
+      onPointerMove={trackCursor}
+      className={cn('glass spotlight rounded-(--radius-lg)', paddingStyles[padding], className)}
       {...props}
-    >
-      {children}
-    </div>
+    />
   );
 }

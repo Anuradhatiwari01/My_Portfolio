@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { FiArrowRight, FiDownload, FiUser } from 'react-icons/fi';
-import { Badge, Button, Container, StatTile } from '@/components/ui';
+import { Badge, Button, Card, Container, StatTile } from '@/components/ui';
 import { fadeInUp, staggerContainer } from '@/animations/variants';
 import { MERGED_PR_COUNT } from '@/data/openSource';
 import { DSA_PLATFORMS, GITHUB_STATS } from '@/data/stats';
@@ -22,13 +22,13 @@ export function Hero() {
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <Container className="grid items-center gap-16 pt-16 pb-24 sm:pt-20 sm:pb-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pt-24 lg:pb-32">
+      <section className="relative flex min-h-[calc(100svh-var(--nav-height))] items-center overflow-hidden">
+        <Container className="grid gap-16 py-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
           <motion.div
             variants={staggerContainer}
             initial={initial}
             animate="visible"
-            className="flex flex-col items-start gap-7"
+            className="flex flex-col items-start gap-7 font-mono"
           >
             <motion.div variants={fadeInUp}>
               <Badge dot dotColor="success">
@@ -42,11 +42,11 @@ export function Hero() {
 
             <motion.h1
               variants={fadeInUp}
-              className="xl:text-display text-4xl sm:text-5xl lg:text-6xl"
+              className="text-[clamp(2rem,4.6vw,4rem)] leading-[1.1] whitespace-nowrap"
             >
               <span className="block">Building software</span>
               <span className="block">that solves</span>
-              <span className="text-gradient block">real problems.</span>
+              <span className="text-accent block">real problems.</span>
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="max-w-md text-lg leading-relaxed">
@@ -71,20 +71,15 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          <motion.div
-            variants={fadeInUp}
-            initial={initial}
-            animate="visible"
-            className="relative mx-auto w-full max-w-sm lg:mx-0 lg:max-w-none"
-          >
+          <div className="relative mx-auto aspect-4/5 w-full max-w-sm lg:mr-0 lg:aspect-auto lg:h-full lg:min-h-[32rem] lg:max-w-md">
             {/* Soft glow and dot grid behind the portrait. */}
             <div
-              className="from-accent/30 to-accent-2/30 absolute -inset-4 -z-10 rounded-[2rem] bg-linear-to-br blur-2xl"
+              className="from-accent/30 to-accent-2/30 absolute -inset-4 -z-10 rounded-[2rem] bg-linear-to-br blur-3xl"
               aria-hidden="true"
             />
             <svg
               aria-hidden="true"
-              className="text-accent/30 absolute -top-6 -right-6 -z-10 hidden h-32 w-32 sm:block"
+              className="text-accent/50 absolute -top-6 -right-6 -z-10 hidden h-32 w-32 sm:block"
               fill="none"
             >
               <pattern id="hero-dots" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -93,20 +88,23 @@ export function Hero() {
               <rect width="100%" height="100%" fill="url(#hero-dots)" />
             </svg>
 
-            <div className="border-border from-accent-light to-surface text-accent/70 flex aspect-4/5 w-full items-center justify-center rounded-(--radius-xl) border bg-linear-to-br">
+            <Card
+              padding="none"
+              className="bg-surface/85 text-accent/70 flex h-full items-center justify-center rounded-2xl"
+            >
               {/* Photo placeholder */}
-              <FiUser className="text-5xl" aria-hidden="true" />
-            </div>
-          </motion.div>
+              <FiUser className="text-6xl" aria-hidden="true" />
+            </Card>
+          </div>
         </Container>
       </section>
 
       <Container>
-        <div className="glass grid grid-cols-2 gap-6 rounded-(--radius-xl) p-6 sm:p-8 lg:grid-cols-4">
+        <Card padding="none" className="grid grid-cols-2 gap-6 p-6 sm:p-8 lg:grid-cols-4">
           {HEADLINE_STATS.map((stat) => (
             <StatTile key={stat.label} {...stat} />
           ))}
-        </div>
+        </Card>
       </Container>
     </>
   );

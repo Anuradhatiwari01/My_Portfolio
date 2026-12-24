@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
 import { FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiMapPin, FiSend } from 'react-icons/fi';
-import { Button, Input, Section, Textarea } from '@/components/ui';
+import { Button, Card, Input, Section, Textarea } from '@/components/ui';
 import { SITE } from '@/constants/site';
 
 interface ContactRowProps {
@@ -146,7 +146,7 @@ export function Contact() {
           </p>
         </form>
 
-        <div className="glass rounded-(--radius-lg) px-4 sm:px-6">
+        <Card padding="none" className="self-start px-4 sm:px-6">
           <ContactRow
             icon={<FiMail aria-hidden="true" />}
             label="Email"
@@ -183,7 +183,7 @@ export function Contact() {
             label="Location"
             value={SITE.location}
           />
-        </div>
+        </Card>
       </div>
     </Section>
   );

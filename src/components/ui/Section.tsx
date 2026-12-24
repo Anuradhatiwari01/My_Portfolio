@@ -10,7 +10,7 @@ export interface SectionProps extends Pick<SectionTitleProps, 'eyebrow' | 'title
   children: ReactNode;
 }
 
-/** Page section with a heading, fading in once when scrolled into view. */
+/** Page section whose heading fades in once when scrolled into view. */
 export function Section({ id, children, ...heading }: SectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -24,8 +24,8 @@ export function Section({ id, children, ...heading }: SectionProps) {
           variants={fadeInUp}
         >
           <SectionTitle {...heading} />
-          <div className="mt-10 lg:mt-12">{children}</div>
         </motion.div>
+        <div className="mt-10 lg:mt-12">{children}</div>
       </Container>
     </section>
   );
