@@ -1,87 +1,67 @@
-import type { IconType } from 'react-icons';
-import { FiCpu, FiGitBranch, FiGithub, FiLayout, FiServer } from 'react-icons/fi';
+import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { Button } from './Button';
+import { Card } from './Card';
 import { Tag } from './Tag';
-import type { Project, ProjectCategory } from '@/types';
+import { EXTERNAL_LINK } from '@/lib/externalLink';
 import { cn } from '@/lib/cn';
-
-const CATEGORY_ICON: Record<ProjectCategory, IconType> = {
-  AI: FiCpu,
-  Frontend: FiLayout,
-  Backend: FiServer,
-  'Open Source': FiGitBranch,
-};
+import type { Project } from '@/types';
 
 export interface ProjectCardProps {
   project: Project;
   className?: string;
 }
 
-/**
- * Self-contained project card — image placeholder, title, description,
- * tech tags, and GitHub/Live Demo actions. Pure presentation, no
- * animation logic of its own, so it can be reused inside a static grid
- * or, as in the Projects section, wrapped in a motion.div by the parent
- * for filter transitions without the card needing to know about either.
- */
 export function ProjectCard({ project, className }: ProjectCardProps) {
-  const CategoryIcon = CATEGORY_ICON[project.category];
-
   return (
-    <div
-      className={cn(
-        'group border-border bg-surface flex h-full flex-col overflow-hidden rounded-(--radius-lg) border',
-        'hover:border-accent/40 transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]',
-        className,
+    <Card padding="lg" className={cn('flex h-full flex-col gap-4', className)}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-xl">{project.title}</h3>
+        {project.metric && (
+          <span className="text-accent font-mono text-sm font-bold">{project.metric}</span>
+        )}
+      </div>
+      <p className="text-body text-sm leading-relaxed">{project.description}</p>
+
+      {project.contributions && (
+        <ul className="text-body list-disc space-y-1 pl-5 text-sm leading-relaxed">
+          {project.contributions.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       )}
-    >
-      <div className="bg-accent-light flex aspect-video items-center justify-center overflow-hidden">
-        <CategoryIcon
-          className="text-accent/60 text-4xl transition-transform duration-300 ease-out group-hover:scale-110"
-          aria-hidden="true"
-        />
+
+      <div className="flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <Tag key={tag}>{tag}</Tag>
+        ))}
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 p-6">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-heading text-lg">{project.title}</h3>
-          <span className="bg-accent-light text-accent shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium">
-            {project.category}
-          </span>
-        </div>
-
-        <p className="text-body text-sm leading-relaxed">{project.description}</p>
-
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </div>
-
-        <div className="mt-auto flex items-center gap-3 pt-2">
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+        {project.liveUrl && (
           <Button
             variant="secondary"
             size="sm"
+            icon={<FiArrowUpRight />}
+            href={project.liveUrl}
+            aria-label={`${project.title} live site`}
+            {...EXTERNAL_LINK}
+          >
+            Live
+          </Button>
+        )}
+        {!project.privateRepo && (
+          <Button
+            variant="ghost"
+            size="sm"
             icon={<FiGithub />}
             href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            aria-label={`${project.title} code on GitHub`}
+            {...EXTERNAL_LINK}
           >
             Code
           </Button>
-          {project.liveUrl && (
-            <Button
-              variant="ghost"
-              size="sm"
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live Demo
-            </Button>
-          )}
-        </div>
+        )}
       </div>
-    </div>
+    </Card>
   );
 }

@@ -1,43 +1,31 @@
 /**
- * theme.css
- * ---------
- * Design tokens for the portfolio, expressed as Tailwind v4 CSS-first theme
- * variables. Every token here becomes a Tailwind utility automatically
- * (e.g. --color-accent -> bg-accent, text-accent, border-accent).
- *
- * Keep this file as the single source of truth for color, type and spacing
- * primitives. Components should reference these tokens via Tailwind
- * utilities rather than hard-coded hex values.
+ * Design tokens. Each one becomes a Tailwind utility (--color-accent -> bg-accent),
+ * so components never hard-code colors or fonts.
  */
 
 @theme {
-  /* ---------------------------------------------------------------------
-   * Color system (light theme)
-   * ------------------------------------------------------------------- */
-  --color-background: #fafaf8;
+  /* Pink accent for text and actions, magenta accent-2 only for glows. */
+  --color-background: #faf8fb;
   --color-surface: #ffffff;
-  --color-accent: #6f2149;
-  --color-accent-hover: #5a183b;
-  --color-accent-light: #f6eef2;
-  --color-heading: #111827;
-  --color-body: #4b5563;
-  --color-border: #e5e7eb;
-
-  /* Semantic aliases kept separate from raw brand colors so the palette
-     can be swapped (e.g. for dark mode) without renaming usages. */
-  --color-muted: #9ca3af;
+  --color-accent: #b81769;
+  --color-accent-2: #a21caf;
+  --color-accent-hover: #971155;
+  --color-accent-light: #fbe8f2;
+  --color-heading: #1a1420;
+  --color-body: #4c4553;
+  --color-border: #e6dee9;
+  --color-muted: #6b6373;
   --color-success: #16a34a;
   --color-danger: #dc2626;
+  --color-grid: rgb(184 23 105 / 0.08);
+  --color-glass: rgb(255 255 255 / 0.65);
+  --color-glass-border: rgb(184 23 105 / 0.18);
 
-  /* ---------------------------------------------------------------------
-   * Typography
-   * ------------------------------------------------------------------- */
-  --font-sans: 'Inter', 'Geist Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: 'Geist Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Monospace for headings, navigation and buttons; Inter for longer reading. */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-mono);
+  --font-mono: 'Courier Prime', 'Courier New', ui-monospace, monospace;
 
-  /* Type scale — a restrained, Apple/Linear/Vercel-style ramp.
-     Tailwind exposes these as text-xs ... text-display. */
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
   --text-sm: 0.875rem;
@@ -59,60 +47,75 @@
   --text-display: 4rem;
   --text-display--line-height: 1.05;
 
-  /* ---------------------------------------------------------------------
-   * Spacing / layout
-   * ------------------------------------------------------------------- */
-  --spacing-section: 7rem; /* vertical rhythm between major sections */
-  --spacing-section-sm: 4rem; /* mobile section spacing */
-  --container-content: 72rem; /* max content width, matches Container.tsx */
-  --nav-height: 4.5rem; /* sticky navbar height — also used for scroll-margin below */
+  --container-content: 80rem; /* max content width, matches Container.tsx */
+  --nav-height: 4.5rem; /* sticky navbar height, also used for scroll-margin */
 
-  /* ---------------------------------------------------------------------
-   * Radius & shadow — kept small and consistent, no heavy elevation
-   * ------------------------------------------------------------------- */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
+  --radius-xl: 1.5rem;
 
-  --shadow-card: 0 1px 2px 0 rgb(17 24 39 / 0.04), 0 1px 3px 0 rgb(17 24 39 / 0.06);
-  --shadow-card-hover: 0 4px 12px -2px rgb(17 24 39 / 0.08), 0 2px 4px -2px rgb(17 24 39 / 0.05);
-
-  /* ---------------------------------------------------------------------
-   * Breakpoints — Tailwind defaults are already sensible (sm/md/lg/xl/2xl),
-   * redeclared here only for visibility/documentation.
-   * ------------------------------------------------------------------- */
-  --breakpoint-xs: 30rem; /* 480px  — large phones */
-  --breakpoint-sm: 40rem; /* 640px */
-  --breakpoint-md: 48rem; /* 768px  — tablets */
-  --breakpoint-lg: 64rem; /* 1024px — small laptops */
-  --breakpoint-xl: 80rem; /* 1280px — desktop */
-  --breakpoint-2xl: 96rem; /* 1536px — large desktop */
+  --breakpoint-xs: 30rem;
 }
 
-/**
- * Dark mode architecture (scaffolded, not activated).
- *
- * We define the `dark` variant as class-based rather than the OS-level
- * `prefers-color-scheme` media query, so dark mode can later be toggled
- * deliberately (e.g. by a ThemeProvider adding `class="dark"` to <html>).
- * No component currently applies `dark:` utilities — this only makes the
- * variant available for future use.
- */
+/* Dark mode is class based so the toggle controls it. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/**
- * Placeholder dark palette. Left unused until dark mode ships; documented
- * here so the values are designed alongside the light palette instead of
- * bolted on later.
- */
 .dark {
-  --color-background: #0b0b0c;
-  --color-surface: #17171a;
-  --color-accent: #e8a0be;
-  --color-accent-hover: #f2b8ce;
-  --color-accent-light: #241a20;
-  --color-heading: #f5f5f4;
-  --color-body: #a1a1aa;
-  --color-border: #27272a;
+  --color-background: #0c0a11;
+  --color-surface: #1a1722;
+  --color-accent: #ff6fb5;
+  --color-accent-2: #d946ef;
+  --color-accent-hover: #ff8dc5;
+  --color-accent-light: #2d1726;
+  --color-heading: #fbf9fd;
+  --color-body: #c7c1d1;
+  --color-border: #2d2937;
+  --color-muted: #a59db2;
+  --color-grid: rgb(244 114 182 / 0.07);
+  --color-glass: rgb(255 255 255 / 0.04);
+  --color-glass-border: rgb(244 114 182 / 0.2);
+}
+
+/* Glass panel: see-through surface, blur and a pink hairline border. */
+@utility glass {
+  background-color: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* Lift, glowing border and a glare that follows the cursor (--x, --y). */
+@utility spotlight {
+  position: relative;
+  transition:
+    translate 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    background: radial-gradient(
+      18rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--color-accent) 16%, transparent),
+      transparent 70%
+    );
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -0.25rem;
+      border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+      box-shadow: 0 10px 40px -12px color-mix(in srgb, var(--color-accent) 45%, transparent);
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+  }
 }

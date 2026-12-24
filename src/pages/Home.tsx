@@ -1,31 +1,24 @@
 import {
-  About,
   Contact,
-  Experience,
-  FeaturedProject,
+  Education,
   Hero,
-  ProblemSolving,
+  OpenSource,
   Projects,
-  Technology,
+  Skills,
+  Statistics,
   Writing,
 } from '@/components/sections';
 
-/**
- * Sections mount here in the same order as NAV_LINKS. Built so far:
- * Hero, About, Technology, FeaturedProject + Projects (nav's "Projects"
- * anchor), Experience, ProblemSolving, Writing, Contact. Remaining:
- * Engineering.
- */
+/** Sections follow the same order as NAV_LINKS. */
 export function Home() {
   return (
     <main className="flex-1">
       <Hero />
-      <About />
-      <Technology />
-      <FeaturedProject />
+      <OpenSource />
+      <Statistics />
       <Projects />
-      <Experience />
-      <ProblemSolving />
+      <Skills />
+      <Education />
       <Writing />
       <Contact />
     </main>

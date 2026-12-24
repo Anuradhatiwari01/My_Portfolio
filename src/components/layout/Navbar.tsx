@@ -36,9 +36,9 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 h-(--nav-height) transition-[background-color,border-color] duration-200',
+        'sticky top-0 z-50 h-(--nav-height) font-mono transition-[background-color,border-color] duration-200',
         scrolled
-          ? 'border-border bg-background/85 border-b backdrop-blur-md'
+          ? 'border-border bg-background/70 border-b backdrop-blur-md'
           : 'border-b border-transparent bg-transparent',
       )}
     >
@@ -52,12 +52,12 @@ export function Navbar() {
           {initials}
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="group text-body hover:text-heading relative py-1 text-sm transition-colors duration-150"
+              className="group text-body hover:text-heading relative py-1 text-sm whitespace-nowrap transition-colors duration-150"
             >
               {link.label}
               <span className="bg-accent absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 transition-transform duration-200 ease-out group-hover:scale-x-100" />
@@ -65,7 +65,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle />
           <Button
             size="sm"
@@ -81,7 +81,7 @@ export function Navbar() {
           onClick={() => setIsMobileNavOpen((open) => !open)}
           aria-label={isMobileNavOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isMobileNavOpen}
-          className="text-heading flex h-9 w-9 items-center justify-center md:hidden"
+          className="text-heading flex h-9 w-9 items-center justify-center lg:hidden"
         >
           {isMobileNavOpen ? (
             <FiX className="text-xl" aria-hidden="true" />

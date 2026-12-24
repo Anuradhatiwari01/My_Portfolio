@@ -1,48 +1,54 @@
 import type { Project } from '@/types';
 
-/**
- * Four dummy projects for the "Other Projects" grid, one per filter
- * category (AI, Frontend, Backend, Open Source) so every filter has
- * something to show. Swap for real projects when ready — the component
- * makes no assumptions about this data beyond the shape in types/index.ts.
- */
+const GITHUB = 'https://github.com/Anuradhatiwari01';
+
+export const FEATURED_PROJECT: Project = {
+  title: 'Alarsio',
+  description:
+    'Offline-first construction operations platform for small Indian contractors, built by a team.',
+  metric: '18 merged PRs',
+  contributions: [
+    'Daily Reporting: reports, photos and web review, with offline drafts and sync on the phone',
+    'Audit and guards: audit log, rate limit, retention purge and schema checks in Postgres',
+    "Owner's overview of every site for a day, and CSV data export",
+  ],
+  tags: ['Next.js', 'TypeScript', 'Expo', 'Supabase', 'PostgreSQL'],
+  githubUrl: 'https://github.com/alarsio-labs/alarsio-web',
+  liveUrl: 'https://alarsio.com',
+};
+
 export const PROJECTS: Project[] = [
   {
-    id: 'triage',
-    title: 'Triage',
+    title: 'Connecto',
     description:
-      'Classifies incoming support tickets by urgency and topic before a human ever opens them, cutting average first-response time roughly in half in testing.',
-    category: 'AI',
-    tags: ['Python', 'FastAPI', 'PostgreSQL'],
-    githubUrl: 'https://github.com/your-username/triage',
-    liveUrl: 'https://triage-demo.example.com',
+      'Video consultation platform with screen share, consented recording and transcription, chat, guest join, waiting room, session notes and goals.',
+    tags: ['Next.js', 'NestJS', 'LiveKit', 'Prisma', 'PostgreSQL'],
+    githubUrl: `${GITHUB}/Connecto`,
+    privateRepo: true,
   },
   {
-    id: 'formwork',
-    title: 'Formwork',
+    title: 'ContextIQ',
     description:
-      'A drag-and-drop form builder with live validation preview — built to explore what a genuinely fast editing experience feels like, not just another CRUD app.',
-    category: 'Frontend',
-    tags: ['React', 'TypeScript', 'Tailwind'],
-    githubUrl: 'https://github.com/your-username/formwork',
-    liveUrl: 'https://formwork-demo.example.com',
+      'Question answering over your own PDF, DOCX and text files. Extraction, chunking, embeddings and per-user isolation are built; cited answers come next.',
+    tags: ['In progress', 'Python', 'PostgreSQL', 'pgvector'],
+    githubUrl: `${GITHUB}/ContextIQ`,
+    privateRepo: true,
   },
   {
-    id: 'ledger-api',
-    title: 'Ledger API',
+    title: 'GitMate AI',
     description:
-      'A double-entry bookkeeping service designed so every balance is reconstructable from its event log alone — no field is ever updated in place.',
-    category: 'Backend',
-    tags: ['Java', 'Spring Boot', 'PostgreSQL'],
-    githubUrl: 'https://github.com/your-username/ledger-api',
+      'Chat assistant for Git and GitHub that explains errors, generates commands and warns before destructive ones.',
+    tags: ['React', 'FastAPI', 'Groq', 'Tailwind'],
+    githubUrl: `${GITHUB}/GitMate-AI`,
+    privateRepo: true,
+    liveUrl: 'https://git-mate-ai-phi.vercel.app',
   },
   {
-    id: 'commit-lint-plus',
-    title: 'commit-lint-plus',
+    title: 'CALC Interpreter',
     description:
-      'A small CLI that enforces conventional commits and catches the three mistakes I kept making by hand. A few hundred stars in, still actively maintained.',
-    category: 'Open Source',
-    tags: ['Node.js', 'TypeScript', 'CLI'],
-    githubUrl: 'https://github.com/your-username/commit-lint-plus',
+      'A small math-style language built from scratch by a team: tokenizer, parser and evaluator. I built the evaluator and the web playground.',
+    tags: ['Java'],
+    githubUrl: `${GITHUB}/calc-Interpreter-java`,
+    liveUrl: 'https://calc-interpreter-975x.onrender.com',
   },
 ];

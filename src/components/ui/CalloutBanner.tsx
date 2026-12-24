@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Card } from './Card';
 import { cn } from '@/lib/cn';
 
 export interface CalloutBannerProps {
@@ -17,9 +18,10 @@ export interface CalloutBannerProps {
  */
 export function CalloutBanner({ icon, children, action, className }: CalloutBannerProps) {
   return (
-    <div
+    <Card
+      padding="none"
       className={cn(
-        'border-accent/15 bg-accent-light flex flex-col items-center gap-5 rounded-(--radius-xl) border px-8 py-10 text-center',
+        'flex flex-col items-center gap-5 rounded-(--radius-xl) px-8 py-10 text-center',
         'sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-left',
         className,
       )}
@@ -36,6 +38,6 @@ export function CalloutBanner({ icon, children, action, className }: CalloutBann
         <p className="text-heading text-lg font-medium">{children}</p>
       </div>
       {action && <div className="shrink-0">{action}</div>}
-    </div>
+    </Card>
   );
 }

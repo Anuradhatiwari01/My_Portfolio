@@ -1,9 +1,8 @@
-export { About } from './About';
 export { Contact } from './Contact';
-export { Experience } from './Experience';
-export { FeaturedProject } from './FeaturedProject';
+export { Education } from './Education';
 export { Hero } from './Hero';
-export { ProblemSolving } from './ProblemSolving';
+export { OpenSource } from './OpenSource';
 export { Projects } from './Projects';
-export { Technology } from './Technology';
+export { Skills } from './Skills';
+export { Statistics } from './Statistics';
 export { Writing } from './Writing';

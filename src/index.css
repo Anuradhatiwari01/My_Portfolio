@@ -3,13 +3,11 @@
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
-@import '@fontsource/geist-sans/500.css';
-@import '@fontsource/geist-sans/600.css';
-@import '@fontsource/geist-sans/700.css';
+@import '@fontsource/courier-prime/latin-400.css';
+@import '@fontsource/courier-prime/latin-700.css';
 
 @import 'tailwindcss';
 @import './styles/theme.css';
-@import './styles/marquee.css';
 
 /**
  * global.css lives inside index.css (Vite's default entry) so there is
@@ -49,6 +47,33 @@
     scroll-margin-top: calc(var(--nav-height) + 1rem);
   }
 
+  /* Faint bit-grid over the whole page, with two soft glows. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        60rem 40rem at 85% 0%,
+        color-mix(in srgb, var(--color-accent-2) 14%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        50rem 40rem at 0% 80%,
+        color-mix(in srgb, var(--color-accent) 9%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size:
+      auto,
+      auto,
+      40px 40px,
+      40px 40px;
+  }
+
   h1,
   h2,
   h3,
@@ -57,7 +82,7 @@
   h6 {
     color: var(--color-heading);
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
 

@@ -31,7 +31,7 @@ export function Footer() {
           &copy; {year} {SITE.name}. All rights reserved.
         </p>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-1">
           {SOCIAL_LINKS.map((social) => {
             const Icon = SOCIAL_ICONS[social.icon];
             return (
@@ -41,7 +41,7 @@ export function Footer() {
                 target={social.href.startsWith('mailto:') ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="text-body hover:text-accent transition-colors duration-150"
+                className="text-body hover:text-accent p-2 transition-colors duration-150"
               >
                 <Icon className="text-lg" aria-hidden="true" />
               </a>

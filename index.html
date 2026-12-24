@@ -4,12 +4,45 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anuradha Tiwari — Software Engineer</title>
     <meta
       name="description"
-      content="Software engineer portfolio — projects, experience and writing."
+      content="Anuradha Tiwari, computer science student building full-stack and AI applications. Open source contributions, projects and writing."
     />
-    <meta name="theme-color" content="#FAFAF8" />
-    <title>Your Name — Software Engineer</title>
+    <link rel="canonical" href="https://portfolio-anuradhatiwari.vercel.app/" />
+    <meta name="theme-color" content="#FAF8FB" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-anuradhatiwari.vercel.app/" />
+    <meta property="og:title" content="Anuradha Tiwari — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full-stack and AI applications, open source contributions and writing."
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Anuradha Tiwari",
+        "url": "https://portfolio-anuradhatiwari.vercel.app/",
+        "alumniOf": "Sitare University",
+        "sameAs": [
+          "https://github.com/Anuradhatiwari01",
+          "https://www.linkedin.com/in/anuradha-tiwari2401/",
+          "https://medium.com/@anuradhatiwari2401"
+        ]
+      }
+    </script>
+    <script>
+      // Set the theme before first paint so dark mode does not flash light.
+      const theme = localStorage.getItem('portfolio-theme');
+      if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').content = '#0C0A11';
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

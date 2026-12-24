@@ -34,13 +34,15 @@ export function SectionTitle({
       )}
     >
       {eyebrow && (
-        <span className="text-accent flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase">
-          <span className="bg-accent h-1.5 w-1.5 rounded-full" aria-hidden="true" />
+        <span className="text-accent font-mono text-sm font-bold tracking-[0.14em] uppercase">
+          <span aria-hidden="true">&gt; </span>
           {eyebrow}
         </span>
       )}
       <h2 className="text-heading max-w-2xl text-3xl sm:text-4xl">{title}</h2>
-      {description && <p className="text-body max-w-xl text-base leading-relaxed">{description}</p>}
+      {description && (
+        <p className="text-muted max-w-[60ch] text-sm leading-relaxed">{description}</p>
+      )}
     </div>
   );
 }
