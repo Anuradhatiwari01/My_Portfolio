@@ -52,12 +52,12 @@ export function Navbar() {
           {initials}
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 md:flex lg:gap-8">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="group text-body hover:text-heading relative py-1 text-sm transition-colors duration-150"
+              className="group text-body hover:text-heading relative py-1 text-sm whitespace-nowrap transition-colors duration-150"
             >
               {link.label}
               <span className="bg-accent absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 transition-transform duration-200 ease-out group-hover:scale-x-100" />

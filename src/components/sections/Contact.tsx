@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiMapPin, FiSend } from 'react-icons/fi';
-import { Button, Container, Input, SectionTitle, Textarea } from '@/components/ui';
-import { fadeInUp } from '@/animations/variants';
+import { Button, Input, Section, Textarea } from '@/components/ui';
 import { SITE } from '@/constants/site';
 
 interface ContactRowProps {
@@ -24,9 +22,9 @@ function ContactRow({ icon, label, value, href, action }: ContactRowProps) {
       >
         {icon}
       </span>
-      <span className="flex flex-col text-left">
+      <span className="flex min-w-0 flex-col text-left wrap-anywhere">
         <span className="text-muted text-xs">{label}</span>
-        <span className="text-heading text-sm font-medium">{value}</span>
+        <span className="text-heading text-xs font-medium sm:text-sm">{value}</span>
       </span>
     </>
   );
@@ -38,12 +36,12 @@ function ContactRow({ icon, label, value, href, action }: ContactRowProps) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex flex-1 items-center gap-3"
+          className="group flex min-w-0 flex-1 items-center gap-3"
         >
           {content}
         </a>
       ) : (
-        <div className="flex flex-1 items-center gap-3">{content}</div>
+        <div className="flex min-w-0 flex-1 items-center gap-3">{content}</div>
       )}
       {action}
     </div>
@@ -54,6 +52,8 @@ type ContactFormState = { name: string; email: string; message: string };
 
 const INITIAL_FORM: ContactFormState = { name: '', email: '', message: '' };
 
+const shortUrl = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
+
 /**
  * No backend behind this form — submitting it opens the visitor's email
  * client with the message pre-filled via a mailto: link, and says so
@@ -62,9 +62,6 @@ const INITIAL_FORM: ContactFormState = { name: '', email: '', message: '' };
  * route for anyone who'd rather skip the form entirely.
  */
 export function Contact() {
-  const shouldReduceMotion = useReducedMotion();
-  const initial = shouldReduceMotion ? 'visible' : 'hidden';
-
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM);
   const [copied, setCopied] = useState(false);
 
@@ -93,125 +90,101 @@ export function Contact() {
   };
 
   return (
-    <section id="contact">
-      <Container className="py-24 sm:py-28 lg:py-36">
-        <motion.div
-          initial={initial}
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          variants={fadeInUp}
-          className="mx-auto max-w-2xl"
-        >
-          <SectionTitle
-            eyebrow="Contact"
-            title="Let's build something meaningful."
-            description="I'm not including a contact section to check a box — reach out if something on this site made you want to talk."
-            align="center"
-          />
-        </motion.div>
-
-        <motion.div
-          initial={initial}
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          variants={fadeInUp}
-          className="mx-auto mt-16 grid max-w-4xl gap-10 lg:mt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16"
-        >
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="text-heading flex flex-col gap-2 text-sm font-medium">
-                Name
-                <Input
-                  required
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange('name')}
-                  placeholder="Your name"
-                  autoComplete="name"
-                />
-              </label>
-              <label className="text-heading flex flex-col gap-2 text-sm font-medium">
-                Email
-                <Input
-                  required
-                  type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={handleChange('email')}
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                />
-              </label>
-            </div>
-
+    <Section id="contact" eyebrow="Contact" title="Let's build something meaningful.">
+      <div className="grid max-w-4xl grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <div className="grid gap-5 sm:grid-cols-2">
             <label className="text-heading flex flex-col gap-2 text-sm font-medium">
-              Message
-              <Textarea
+              Name
+              <Input
                 required
-                name="message"
-                rows={5}
-                value={form.message}
-                onChange={handleChange('message')}
-                placeholder="What's on your mind?"
+                name="name"
+                value={form.name}
+                onChange={handleChange('name')}
+                placeholder="Your name"
+                autoComplete="name"
               />
             </label>
-
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              icon={<FiSend />}
-              className="self-start"
-            >
-              Send Message
-            </Button>
-
-            <p className="text-muted text-xs">
-              Opens your email client with this pre-filled — nothing is sent from this page
-              directly.
-            </p>
-          </form>
-
-          <div className="border-border bg-surface rounded-(--radius-lg) border px-6">
-            <ContactRow
-              icon={<FiMail aria-hidden="true" />}
-              label="Email"
-              value={SITE.email}
-              action={
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                  className="text-body hover:text-accent flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-sm) transition-colors duration-150"
-                >
-                  {copied ? (
-                    <FiCheck className="text-accent" aria-hidden="true" />
-                  ) : (
-                    <FiCopy aria-hidden="true" />
-                  )}
-                </button>
-              }
-            />
-            <ContactRow
-              icon={<FiGithub aria-hidden="true" />}
-              label="GitHub"
-              value="github.com/your-username"
-              href={SITE.githubUrl}
-            />
-            <ContactRow
-              icon={<FiLinkedin aria-hidden="true" />}
-              label="LinkedIn"
-              value="linkedin.com/in/your-username"
-              href={SITE.linkedinUrl}
-            />
-            <ContactRow
-              icon={<FiMapPin aria-hidden="true" />}
-              label="Location"
-              value={SITE.location}
-            />
+            <label className="text-heading flex flex-col gap-2 text-sm font-medium">
+              Email
+              <Input
+                required
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange('email')}
+                placeholder="you@example.com"
+                autoComplete="email"
+              />
+            </label>
           </div>
-        </motion.div>
-      </Container>
-    </section>
+
+          <label className="text-heading flex flex-col gap-2 text-sm font-medium">
+            Message
+            <Textarea
+              required
+              name="message"
+              rows={5}
+              value={form.message}
+              onChange={handleChange('message')}
+              placeholder="What's on your mind?"
+            />
+          </label>
+
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            icon={<FiSend />}
+            className="self-start"
+          >
+            Send Message
+          </Button>
+
+          <p className="text-muted text-xs">
+            Opens your email client with this pre-filled — nothing is sent from this page directly.
+          </p>
+        </form>
+
+        <div className="border-border bg-surface rounded-(--radius-lg) border px-4 sm:px-6">
+          <ContactRow
+            icon={<FiMail aria-hidden="true" />}
+            label="Email"
+            value={SITE.email}
+            action={
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="text-body hover:text-accent flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-sm) transition-colors duration-150"
+              >
+                {copied ? (
+                  <FiCheck className="text-accent" aria-hidden="true" />
+                ) : (
+                  <FiCopy aria-hidden="true" />
+                )}
+              </button>
+            }
+          />
+          <ContactRow
+            icon={<FiGithub aria-hidden="true" />}
+            label="GitHub"
+            value={shortUrl(SITE.githubUrl)}
+            href={SITE.githubUrl}
+          />
+          <ContactRow
+            icon={<FiLinkedin aria-hidden="true" />}
+            label="LinkedIn"
+            value={shortUrl(SITE.linkedinUrl)}
+            href={SITE.linkedinUrl}
+          />
+          <ContactRow
+            icon={<FiMapPin aria-hidden="true" />}
+            label="Location"
+            value={SITE.location}
+          />
+        </div>
+      </div>
+    </Section>
   );
 }

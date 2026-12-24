@@ -9,7 +9,6 @@
 
 @import 'tailwindcss';
 @import './styles/theme.css';
-@import './styles/marquee.css';
 
 /**
  * global.css lives inside index.css (Vite's default entry) so there is

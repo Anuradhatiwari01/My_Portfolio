@@ -31,6 +31,10 @@ export function Hero() {
             </Badge>
           </motion.div>
 
+          <motion.p variants={fadeInUp} className="text-heading -mb-3 text-xl font-semibold">
+            {SITE.name}
+          </motion.p>
+
           <motion.h1
             variants={fadeInUp}
             className="text-heading xl:text-display text-4xl sm:text-5xl lg:text-6xl"
@@ -41,9 +45,9 @@ export function Hero() {
           </motion.h1>
 
           <motion.p variants={fadeInUp} className="text-body max-w-md text-lg leading-relaxed">
-            Computer Science undergraduate who enjoys the whole path from a rough idea to software
-            people actually rely on — clean code, thoughtful interfaces, systems that hold up under
-            real use.
+            Computer Science undergraduate at Sitare University. I build full-stack and AI
+            applications with Java, Python and TypeScript, and contribute to open source projects
+            such as Local Deep Research and WhisperKey.
           </motion.p>
 
           <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-4 pt-1">
@@ -54,7 +58,8 @@ export function Hero() {
               variant="secondary"
               size="lg"
               icon={<FiDownload />}
-              onClick={() => window.open(SITE.resumeUrl, '_blank', 'noopener,noreferrer')}
+              href={SITE.resumeUrl}
+              download="Anuradha_Tiwari_Resume.pdf"
             >
               Download Resume
             </Button>
@@ -65,7 +70,7 @@ export function Hero() {
           variants={fadeInUp}
           initial={initial}
           animate="visible"
-          className="relative mx-auto w-full max-w-sm lg:mx-0 lg:max-w-none"
+          className="relative mx-auto w-full max-w-60 sm:max-w-sm lg:mx-0 lg:max-w-none"
         >
           {/* Decorative dot grid — flat color, no gradients, subtle. */}
           <svg
@@ -82,7 +87,6 @@ export function Hero() {
           <div className="border-border bg-accent-light relative aspect-4/5 w-full overflow-hidden rounded-(--radius-xl) border">
             <div className="text-accent/70 flex h-full w-full flex-col items-center justify-center gap-3">
               <FiUser className="text-5xl" aria-hidden="true" />
-              <span className="text-sm font-medium">Add your photo</span>
             </div>
           </div>
         </motion.div>

@@ -26,7 +26,7 @@ const baseStyles =
   'whitespace-nowrap';
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-white hover:bg-accent-hover',
+  primary: 'bg-accent text-surface hover:bg-accent-hover',
   secondary:
     'bg-surface text-heading border border-border hover:border-accent/40 hover:bg-accent-light',
   ghost: 'bg-transparent text-body hover:text-heading hover:bg-accent-light',
