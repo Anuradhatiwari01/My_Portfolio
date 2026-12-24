@@ -19,7 +19,7 @@ export function CalloutBanner({ icon, children, action, className }: CalloutBann
   return (
     <div
       className={cn(
-        'border-accent/15 bg-accent-light flex flex-col items-center gap-5 rounded-(--radius-xl) border px-8 py-10 text-center',
+        'glass flex flex-col items-center gap-5 rounded-(--radius-xl) border px-8 py-10 text-center',
         'sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-left',
         className,
       )}

@@ -146,7 +146,7 @@ export function Contact() {
           </p>
         </form>
 
-        <div className="border-border bg-surface rounded-(--radius-lg) border px-4 sm:px-6">
+        <div className="glass rounded-(--radius-lg) px-4 sm:px-6">
           <ContactRow
             icon={<FiMail aria-hidden="true" />}
             label="Email"

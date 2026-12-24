@@ -8,7 +8,7 @@ export function ArticleCard({ title, excerpt, date, readTime, href, category }: 
     <a
       href={href}
       {...EXTERNAL_LINK}
-      className="group border-border bg-surface hover:border-accent/40 flex h-full flex-col gap-3 rounded-(--radius-lg) border p-8 transition-colors duration-150"
+      className="group glass hover:border-accent/40 flex h-full flex-col gap-3 rounded-(--radius-lg) p-8 transition-colors duration-150"
     >
       <span className="text-accent text-xs font-semibold tracking-[0.1em] uppercase">
         {category}

@@ -19,6 +19,8 @@ export interface Project {
   /** Hides the code link while the repository is private. */
   privateRepo?: boolean;
   liveUrl?: string;
+  /** Headline number shown beside the title. */
+  metric?: string;
   /** Short bullet points about my own work on a team project. */
   contributions?: string[];
 }
@@ -31,6 +33,11 @@ export interface OpenSourceRepo {
   pullRequests: { number: number; title: string }[];
   /** Link to pull requests still waiting for review. */
   openUrl?: string;
+}
+
+export interface Metric {
+  label: string;
+  value: number;
 }
 
 export interface SkillGroup {

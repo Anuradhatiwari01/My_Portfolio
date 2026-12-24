@@ -5,6 +5,7 @@ import {
   OpenSource,
   Projects,
   Skills,
+  Statistics,
   Writing,
 } from '@/components/sections';
 
@@ -14,6 +15,7 @@ export function Home() {
     <main className="flex-1">
       <Hero />
       <OpenSource />
+      <Statistics />
       <Projects />
       <Skills />
       <Education />

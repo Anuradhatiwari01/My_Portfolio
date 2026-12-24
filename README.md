@@ -26,6 +26,7 @@ npm run dev
 | Projects           | `src/data/projects.ts`        |
 | Skills             | `src/data/skills.ts`          |
 | Education          | `src/data/education.ts`       |
+| DSA and GitHub stats | `src/data/stats.ts`   |
 | Articles           | `src/data/articles.ts`        |
 | Resume             | `public/resume.pdf`           |
 

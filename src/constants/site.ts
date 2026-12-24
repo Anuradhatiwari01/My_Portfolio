@@ -14,6 +14,7 @@ export const SITE = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Open Source', href: '#open-source' },
+  { label: 'Stats', href: '#stats' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },

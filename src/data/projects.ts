@@ -6,6 +6,7 @@ export const FEATURED_PROJECT: Project = {
   title: 'Alarsio',
   description:
     'Offline-first construction operations platform for small Indian contractors, built by a team.',
+  metric: '18 merged PRs',
   contributions: [
     'Daily Reporting: reports, photos and web review, with offline drafts and sync on the phone',
     'Audit and guards: audit log, rate limit, retention purge and schema checks in Postgres',

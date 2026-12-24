@@ -1,8 +1,7 @@
-import { FiArrowUpRight, FiBriefcase, FiMail } from 'react-icons/fi';
+import { FiBriefcase, FiMail } from 'react-icons/fi';
 import { Button, CalloutBanner, DetailRow, Section } from '@/components/ui';
-import { CODING_PROFILES, DEGREE, SCHOLARSHIPS } from '@/data/education';
+import { DEGREE, SCHOLARSHIPS } from '@/data/education';
 import { SITE } from '@/constants/site';
-import { EXTERNAL_LINK } from '@/lib/externalLink';
 
 export function Education() {
   return (
@@ -14,7 +13,7 @@ export function Education() {
         <p className="mt-3 text-sm">Coursework: {DEGREE.coursework}</p>
       </DetailRow>
 
-      <DetailRow label="Scholarships" className="py-6">
+      <DetailRow label="Scholarships" className="border-b py-6">
         <ul className="space-y-2">
           {SCHOLARSHIPS.map((scholarship) => (
             <li key={scholarship.name}>
@@ -23,24 +22,6 @@ export function Education() {
             </li>
           ))}
         </ul>
-      </DetailRow>
-
-      <DetailRow label="Problem Solving" className="border-b py-6">
-        <p>Completed the 45-Day SDE Sheet Challenge.</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          {CODING_PROFILES.map((profile) => (
-            <Button
-              key={profile.label}
-              variant="secondary"
-              size="sm"
-              icon={<FiArrowUpRight />}
-              href={profile.href}
-              {...EXTERNAL_LINK}
-            >
-              {profile.label}
-            </Button>
-          ))}
-        </div>
       </DetailRow>
 
       <CalloutBanner

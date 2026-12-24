@@ -10,9 +10,3 @@ export const SCHOLARSHIPS = [
   { name: '100% B.Tech CS Scholarship, Sitare Foundation', period: 'Oct 2024 – present' },
   { name: 'Yuva Unstoppable Foundation', period: 'Jul 2022 – present' },
 ];
-
-export const CODING_PROFILES = [
-  { label: 'LeetCode', href: 'https://leetcode.com/u/anuradha__24/' },
-  { label: 'Codeforces', href: 'https://codeforces.com/profile/anuradhacodes24' },
-  { label: 'GeeksforGeeks', href: 'https://www.geeksforgeeks.org/profile/anuradhati3uy6' },
-];

@@ -32,7 +32,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="bg-background fixed inset-0 top-(--nav-height) z-40 flex flex-col md:hidden"
+          className="bg-background fixed inset-0 top-(--nav-height) z-40 flex flex-col font-mono lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

@@ -1,20 +1,44 @@
-import { DetailRow, Section, Tag } from '@/components/ui';
+import { Card, Section } from '@/components/ui';
 import { SKILLS } from '@/data/skills';
 
+const SKILL_COUNT = SKILLS.reduce((sum, group) => sum + group.items.length, 0);
+
+/** Numbered layers, with each skill drawn as a typewriter key. */
 export function Skills() {
   return (
-    <Section id="skills" eyebrow="Skills" title="What I work with">
-      {SKILLS.map((group) => (
-        <DetailRow key={group.label} label={group.label} className="py-6 last:border-b">
-          <ul className="flex flex-wrap gap-2">
-            {group.items.map((item) => (
-              <li key={item}>
-                <Tag className="text-sm">{item}</Tag>
-              </li>
-            ))}
-          </ul>
-        </DetailRow>
-      ))}
+    <Section id="skills" eyebrow="Skills" title={`${SKILL_COUNT} tools and technologies`}>
+      <ol className="space-y-4">
+        {SKILLS.map((group, index) => (
+          <li key={group.label}>
+            <Card className="grid grid-cols-1 items-center gap-5 md:grid-cols-[14rem_1fr]">
+              <div className="flex items-baseline gap-3">
+                <span
+                  className="text-accent font-terminal text-5xl leading-none"
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="text-lg">
+                  {group.label}
+                  <span className="text-muted block text-xs font-normal">
+                    {group.items.length} items
+                  </span>
+                </h3>
+              </div>
+              <ul className="flex flex-wrap gap-x-3 gap-y-4">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="border-border bg-surface text-heading rounded-(--radius-lg) border px-3.5 py-2 font-mono text-sm shadow-[0_4px_0_var(--color-border)]"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }
