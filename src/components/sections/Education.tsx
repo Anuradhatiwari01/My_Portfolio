@@ -5,7 +5,12 @@ import { SITE } from '@/constants/site';
 
 export function Education() {
   return (
-    <Section id="education" eyebrow="Education" title="Studying computer science">
+    <Section
+      id="education"
+      eyebrow="Education"
+      title="Studying computer science"
+      description="B.Tech at Sitare University with SRMU, on a full scholarship, expected May 2027."
+    >
       <DetailRow label="Degree" className="py-6">
         <h3 className="text-lg">{DEGREE.title}</h3>
         <p>{DEGREE.school}</p>

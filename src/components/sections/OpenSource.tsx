@@ -8,7 +8,7 @@ export function OpenSource() {
       id="open-source"
       eyebrow="Open Source"
       title={`${MERGED_PR_COUNT} merged pull requests`}
-      description="Across open-source, team and private repositories."
+      description="Fixes and features merged into open-source, team and private repositories."
     >
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         {OPEN_SOURCE.map((repo) => (
@@ -39,13 +39,15 @@ export function OpenSource() {
             </ul>
 
             {repo.openUrl && (
-              <a
-                href={repo.openUrl}
-                {...EXTERNAL_LINK}
-                className="text-accent hover:text-accent-hover mt-auto py-1 text-sm font-medium"
-              >
-                See pull requests in review
-              </a>
+              <div className="border-border border-t pt-3">
+                <a
+                  href={repo.openUrl}
+                  {...EXTERNAL_LINK}
+                  className="text-accent hover:text-accent-hover text-sm font-medium"
+                >
+                  See pull requests in review
+                </a>
+              </div>
             )}
           </Card>
         ))}

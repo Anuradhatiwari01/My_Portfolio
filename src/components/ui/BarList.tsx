@@ -3,12 +3,10 @@ import type { Metric } from '@/types';
 export interface BarListProps {
   title: string;
   items: Metric[];
-  /** Turn off when items overlap, so they are not parts of one total. */
-  showShare?: boolean;
 }
 
 /** Horizontal bars with the count written beside each one. */
-export function BarList({ title, items, showShare = true }: BarListProps) {
+export function BarList({ title, items }: BarListProps) {
   const total = items.reduce((sum, item) => sum + item.value, 0);
   const max = Math.max(...items.map((item) => item.value));
 
@@ -22,7 +20,7 @@ export function BarList({ title, items, showShare = true }: BarListProps) {
               <span>{item.label}</span>
               <span className="text-heading tabular-nums">
                 {item.value}
-                {showShare && ` · ${Math.round((item.value / total) * 100)}%`}
+                {` · ${Math.round((item.value / total) * 100)}%`}
               </span>
             </div>
             <div className="bg-border/60 mt-1 h-2 rounded-r-sm" aria-hidden="true">

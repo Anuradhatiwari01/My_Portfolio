@@ -6,7 +6,12 @@ const SKILL_COUNT = SKILLS.reduce((sum, group) => sum + group.items.length, 0);
 /** Numbered layers, with each skill drawn as a typewriter key. */
 export function Skills() {
   return (
-    <Section id="skills" eyebrow="Skills" title={`${SKILL_COUNT} tools and technologies`}>
+    <Section
+      id="skills"
+      eyebrow="Skills"
+      title={`${SKILL_COUNT} tools and technologies`}
+      description="Grouped by where I use them: languages, web, data, AI and everyday tooling."
+    >
       <ol className="space-y-4">
         {SKILLS.map((group, index) => (
           <li key={group.label}>

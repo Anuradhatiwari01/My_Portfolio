@@ -40,7 +40,9 @@ export function SectionTitle({
         </span>
       )}
       <h2 className="text-heading max-w-2xl text-3xl sm:text-4xl">{title}</h2>
-      {description && <p className="text-body max-w-xl text-base leading-relaxed">{description}</p>}
+      {description && (
+        <p className="text-muted max-w-[60ch] text-sm leading-relaxed">{description}</p>
+      )}
     </div>
   );
 }

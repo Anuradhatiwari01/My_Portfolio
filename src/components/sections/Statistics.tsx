@@ -1,12 +1,6 @@
 import { FiArrowUpRight } from 'react-icons/fi';
 import { BarList, Button, Card, ContributionGraph, Section, StatTile } from '@/components/ui';
-import {
-  CODEFORCES_URL,
-  DSA_PLATFORMS,
-  GITHUB_STATS,
-  LEETCODE_TOPICS,
-  STATS_DATE,
-} from '@/data/stats';
+import { CODEFORCES_URL, DSA_PLATFORMS, GITHUB_STATS, STATS_DATE } from '@/data/stats';
 import { SITE } from '@/constants/site';
 import { EXTERNAL_LINK } from '@/lib/externalLink';
 
@@ -33,7 +27,7 @@ export function Statistics() {
       id="stats"
       eyebrow="Stats"
       title={`${TOTAL_SOLVED} DSA problems solved`}
-      description={`Including the 45-Day SDE Sheet Challenge. Figures as of ${STATS_DATE}.`}
+      description={`LeetCode and GeeksforGeeks practice, including a 45-day SDE Sheet challenge, and a year of GitHub activity. As of ${STATS_DATE}.`}
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {DSA_PLATFORMS.map((platform) => (
@@ -53,14 +47,9 @@ export function Statistics() {
           </Card>
         ))}
 
-        <Card padding="lg" className="flex flex-col gap-6 md:col-span-2">
-          <BarList
-            title="Top LeetCode topics (problems solved)"
-            items={LEETCODE_TOPICS}
-            showShare={false}
-          />
+        <div className="md:col-span-2">
           <ProfileButton href={CODEFORCES_URL} label="Codeforces profile" />
-        </Card>
+        </div>
 
         <Card padding="lg" className="flex min-w-0 flex-col gap-6 md:col-span-2">
           <h3 className="text-xl">GitHub, past year</h3>

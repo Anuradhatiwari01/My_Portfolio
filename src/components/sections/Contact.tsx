@@ -90,7 +90,12 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" eyebrow="Contact" title="Let's build something meaningful.">
+    <Section
+      id="contact"
+      eyebrow="Contact"
+      title="Let's build something meaningful."
+      description="Open to software engineering internships. The form opens a draft in your email app."
+    >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div className="grid gap-5 sm:grid-cols-2">

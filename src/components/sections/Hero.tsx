@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { FiArrowRight, FiDownload, FiUser } from 'react-icons/fi';
+import { FiArrowRight, FiDownload } from 'react-icons/fi';
 import { Badge, Button, Card, Container, StatTile } from '@/components/ui';
 import { fadeInUp, staggerContainer } from '@/animations/variants';
 import { MERGED_PR_COUNT } from '@/data/openSource';
@@ -88,12 +88,15 @@ export function Hero() {
               <rect width="100%" height="100%" fill="url(#hero-dots)" />
             </svg>
 
-            <Card
-              padding="none"
-              className="bg-surface/85 text-accent/70 flex h-full items-center justify-center rounded-2xl"
-            >
-              {/* Photo placeholder */}
-              <FiUser className="text-6xl" aria-hidden="true" />
+            <Card padding="none" className="h-full overflow-hidden rounded-2xl">
+              <img
+                src="/profile.webp"
+                alt={SITE.name}
+                width={864}
+                height={1152}
+                fetchPriority="high"
+                className="absolute inset-0 h-full w-full object-cover object-top"
+              />
             </Card>
           </div>
         </Container>

@@ -37,15 +37,6 @@ export const DSA_PLATFORMS = [
   },
 ];
 
-export const LEETCODE_TOPICS = [
-  { label: 'Array', value: 214 },
-  { label: 'String', value: 103 },
-  { label: 'Hash Table', value: 74 },
-  { label: 'Math', value: 72 },
-  { label: 'Dynamic Programming', value: 54 },
-  { label: 'Depth-First Search', value: 53 },
-];
-
 export const CODEFORCES_URL = 'https://codeforces.com/profile/anuradhacodes24';
 
 export const GITHUB_STATS = {
