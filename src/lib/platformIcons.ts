@@ -1,6 +1,6 @@
 import type { IconType } from 'react-icons';
 import { FiGitPullRequest } from 'react-icons/fi';
-import { SiCodeforces, SiGithub, SiHackerrank, SiLeetcode } from 'react-icons/si';
+import { SiCodeforces, SiGithub,SiGeeksforgeeks, SiLeetcode } from 'react-icons/si';
 
 /**
  * Resolves the `icon` string on CodingStat / CodingProfileLink data to an
@@ -12,6 +12,6 @@ export const PLATFORM_ICONS: Record<string, IconType> = {
   SiLeetcode,
   SiGithub,
   SiCodeforces,
-  SiHackerrank,
+  SiGeeksforgeeks,
   FiGitPullRequest,
 };

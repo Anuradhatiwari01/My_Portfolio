@@ -9,15 +9,15 @@ import type { NavLink, SocialLink } from '@/types';
  * TODO(Phase 2): fill in real name, role and links.
  */
 export const SITE = {
-  name: 'Your Name',
+  name: 'Anuradha Tiwari',
   role: 'Software Engineer',
   tagline: 'Building software that solves real problems.',
   availability: 'Currently looking for Software Engineering Internships',
   internshipCallout: "I'm actively looking for Software Engineering Internship opportunities.",
-  email: 'you@example.com',
+  email: 'anuradhatiwari2401@gmail.com',
   location: 'India',
-  githubUrl: 'https://github.com/your-username',
-  linkedinUrl: 'https://linkedin.com/in/your-username',
+  githubUrl: 'https://github.com/Anuradhatiwari01',
+  linkedinUrl: 'https://www.linkedin.com/in/anuradha-tiwari2401/',
   /** Swap for the real file once it's added to /public. */
   resumeUrl: '/resume.pdf',
 };
