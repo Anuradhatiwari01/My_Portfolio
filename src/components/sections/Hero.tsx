@@ -22,7 +22,7 @@ export function Hero() {
 
   return (
     <>
-      <section className="relative flex min-h-[calc(100svh-var(--nav-height))] items-center overflow-hidden">
+      <section className="relative flex min-h-[calc(100dvh-var(--nav-height))] items-center overflow-hidden">
         <Container className="grid gap-16 py-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
           <motion.div
             variants={staggerContainer}
@@ -42,7 +42,7 @@ export function Hero() {
 
             <motion.h1
               variants={fadeInUp}
-              className="text-[clamp(2rem,4.6vw,4rem)] leading-[1.1] whitespace-nowrap"
+              className="text-[clamp(min(8.5vw,2rem),5vw,5.5rem)] leading-[1.1] whitespace-nowrap"
             >
               <span className="block">Building software</span>
               <span className="block">that solves</span>
@@ -71,7 +71,7 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          <div className="relative mx-auto aspect-4/5 w-full max-w-sm lg:mr-0 lg:aspect-auto lg:h-full lg:min-h-[32rem] lg:max-w-md">
+          <div className="relative mx-auto aspect-4/5 w-full max-w-sm lg:mr-0 lg:aspect-auto lg:h-full lg:min-h-[32rem] lg:max-w-lg">
             {/* Soft glow and dot grid behind the portrait. */}
             <div
               className="from-accent/30 to-accent-2/30 absolute -inset-4 -z-10 rounded-[2rem] bg-linear-to-br blur-3xl"
@@ -88,7 +88,7 @@ export function Hero() {
               <rect width="100%" height="100%" fill="url(#hero-dots)" />
             </svg>
 
-            <Card padding="none" className="h-full overflow-hidden rounded-2xl">
+            <Card padding="none" className="h-full overflow-hidden">
               <img
                 src="/profile.webp"
                 alt={SITE.name}
@@ -102,7 +102,7 @@ export function Hero() {
         </Container>
       </section>
 
-      <Container>
+      <Container className="pb-16">
         <Card padding="none" className="grid grid-cols-2 gap-6 p-6 sm:p-8 lg:grid-cols-4">
           {HEADLINE_STATS.map((stat) => (
             <StatTile key={stat.label} {...stat} />

@@ -22,13 +22,14 @@ export type ButtonProps = SharedProps &
 
 const baseStyles =
   'inline-flex items-center justify-center gap-2 rounded-(--radius-md) font-mono font-bold ' +
-  'transition-colors duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 ' +
+  'disabled:pointer-events-none disabled:opacity-50 ' +
   'whitespace-nowrap';
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-surface hover:bg-accent-hover',
-  secondary: 'glass text-heading hover:border-accent/60 hover:bg-accent-light',
-  ghost: 'bg-transparent text-body hover:text-heading hover:bg-accent-light',
+  primary: 'tactile bg-accent text-surface hover:bg-accent-hover',
+  secondary: 'glass tactile text-heading hover:border-accent/60 hover:bg-accent-light',
+  ghost:
+    'text-body hover:text-heading hover:bg-accent-light bg-transparent transition-colors duration-150',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

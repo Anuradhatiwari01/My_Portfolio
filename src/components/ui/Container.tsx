@@ -8,15 +8,7 @@ type ContainerProps<T extends ElementType> = {
   className?: string;
 } & Omit<ComponentPropsWithoutRef<T>, 'as' | 'children' | 'className'>;
 
-/**
- * Horizontal max-width + gutter wrapper used by every section on the page.
- * Keeping this in one place means the content measure (--container-content,
- * currently 72rem / 1152px) only ever needs to change once.
- *
- * Gutters scale with viewport: tighter on mobile, generous on desktop —
- * this is what gives the page an "Apple/Linear" feel instead of content
- * slamming into the edge of the screen.
- */
+/** Full-width band with fluid side padding; long text sets its own max width. */
 export function Container<T extends ElementType = 'div'>({
   as,
   children,
@@ -26,10 +18,7 @@ export function Container<T extends ElementType = 'div'>({
   const Component = as || 'div';
 
   return (
-    <Component
-      className={cn('mx-auto w-full max-w-(--container-content) px-6 sm:px-8 lg:px-10', className)}
-      {...props}
-    >
+    <Component className={cn('w-full px-[clamp(1rem,4vw,4rem)]', className)} {...props}>
       {children}
     </Component>
   );

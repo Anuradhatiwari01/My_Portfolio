@@ -16,7 +16,7 @@ export function Tag({ children, className }: TagProps) {
   return (
     <span
       className={cn(
-        'border-border text-body rounded-full border px-2.5 py-1 text-xs font-medium',
+        'border-border text-body rounded-(--radius-sm) border px-2.5 py-1 text-xs font-medium',
         className,
       )}
     >

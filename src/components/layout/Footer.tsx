@@ -49,7 +49,9 @@ export function Footer() {
           })}
         </div>
 
-        <p className="text-muted text-xs">Last updated {formatBuildDate(__BUILD_DATE__)}</p>
+        <p className="text-muted text-xs tabular-nums">
+          Last updated {formatBuildDate(__BUILD_DATE__)}
+        </p>
       </Container>
     </footer>
   );
