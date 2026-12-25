@@ -17,13 +17,15 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-xl">{project.title}</h3>
         {project.metric && (
-          <span className="text-accent font-mono text-sm font-bold">{project.metric}</span>
+          <span className="text-accent font-mono text-sm font-bold tabular-nums">
+            {project.metric}
+          </span>
         )}
       </div>
-      <p className="text-body text-sm leading-relaxed">{project.description}</p>
+      <p className="text-body max-w-[75ch] text-sm leading-relaxed">{project.description}</p>
 
       {project.contributions && (
-        <ul className="text-body list-disc space-y-1 pl-5 text-sm leading-relaxed">
+        <ul className="text-body max-w-[75ch] list-disc space-y-1 pl-5 text-sm leading-relaxed">
           {project.contributions.map((item) => (
             <li key={item}>{item}</li>
           ))}

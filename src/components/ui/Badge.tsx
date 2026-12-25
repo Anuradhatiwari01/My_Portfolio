@@ -23,7 +23,7 @@ export function Badge({
   return (
     <div
       className={cn(
-        'border-border bg-surface text-body inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium',
+        'hud border-glass-border bg-surface text-body inline-flex items-center gap-2 rounded-(--radius-sm) border px-3 py-2 text-xs leading-relaxed shadow-[3px_3px_0_var(--color-offset)]',
         className,
       )}
       {...props}

@@ -15,8 +15,8 @@ export function Section({ id, children, ...heading }: SectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id={id}>
-      <Container className="py-16 sm:py-20 lg:py-24">
+    <section id={id} className="border-glass-border w-full border-t">
+      <Container className="py-[clamp(4rem,7vw,7rem)]">
         <motion.div
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           whileInView="visible"

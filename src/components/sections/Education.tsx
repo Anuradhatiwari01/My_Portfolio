@@ -14,7 +14,7 @@ export function Education() {
       <DetailRow label="Degree" className="py-6">
         <h3 className="text-lg">{DEGREE.title}</h3>
         <p>{DEGREE.school}</p>
-        <p className="text-muted text-sm">{DEGREE.completion}</p>
+        <p className="text-muted text-sm tabular-nums">{DEGREE.completion}</p>
         <p className="mt-3 text-sm">Coursework: {DEGREE.coursework}</p>
       </DetailRow>
 
@@ -23,7 +23,7 @@ export function Education() {
           {SCHOLARSHIPS.map((scholarship) => (
             <li key={scholarship.name}>
               {scholarship.name}
-              <span className="text-muted block text-sm">{scholarship.period}</span>
+              <span className="text-muted block text-sm tabular-nums">{scholarship.period}</span>
             </li>
           ))}
         </ul>

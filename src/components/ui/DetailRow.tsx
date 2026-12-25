@@ -22,7 +22,7 @@ export function DetailRow({ label, children, className }: DetailRowProps) {
         className,
       )}
     >
-      <span className="text-muted text-xs font-semibold tracking-[0.14em] uppercase">{label}</span>
+      <span className="hud text-muted text-xs">{label}</span>
       <div className="text-body max-w-2xl text-base leading-relaxed">{children}</div>
     </div>
   );

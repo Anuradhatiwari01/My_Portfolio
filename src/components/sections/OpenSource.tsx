@@ -19,9 +19,9 @@ export function OpenSource() {
                   {repo.name}
                 </a>
               </h3>
-              <span className="text-accent text-sm font-medium">{repo.summary}</span>
+              <span className="hud text-accent text-xs tabular-nums">{repo.summary}</span>
             </div>
-            <p className="text-body text-sm">{repo.description}</p>
+            <p className="text-body max-w-[75ch] text-sm">{repo.description}</p>
 
             <ul className="divide-border border-border divide-y border-t">
               {repo.pullRequests.map((pr) => (

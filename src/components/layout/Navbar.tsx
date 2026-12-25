@@ -46,7 +46,7 @@ export function Navbar() {
         <a
           href="#"
           onClick={scrollToTop}
-          className="text-heading hover:text-accent rounded-(--radius-sm) text-lg font-semibold transition-colors"
+          className="text-heading hover:text-accent hud rounded-(--radius-sm) text-base transition-colors"
           aria-label={`${SITE.name} — back to top`}
         >
           {initials}

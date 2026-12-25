@@ -17,14 +17,12 @@ export function Skills() {
           <li key={group.label}>
             <Card className="grid grid-cols-1 items-center gap-5 md:grid-cols-[14rem_1fr]">
               <div className="flex items-baseline gap-3">
-                <span className="text-accent font-mono text-4xl font-bold" aria-hidden="true">
+                <span className="hud text-accent text-2xl tabular-nums" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className="text-lg">
                   {group.label}
-                  <span className="text-muted block text-xs font-normal">
-                    {group.items.length} items
-                  </span>
+                  <span className="hud text-muted block text-xs">{group.items.length} items</span>
                 </h3>
               </div>
               <ul className="flex flex-wrap gap-x-3 gap-y-4">
