@@ -1,0 +1,80 @@
+<!-- Source of public/og-image.png (1200x630). Re-render with headless Edge after changing the photo. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: Courier Prime;
+        src: url(../node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2);
+      }
+      @font-face {
+        font-family: Courier Prime;
+        font-weight: 700;
+        src: url(../node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2);
+      }
+      @font-face {
+        font-family: Silkscreen;
+        src: url(../node_modules/@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2);
+      }
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        position: relative;
+        color: #fbf9fd;
+        font-family: Courier Prime, monospace;
+        background:
+          radial-gradient(60rem 40rem at 85% 0%, rgb(217 70 239 / 0.18), transparent 70%),
+          linear-gradient(rgb(244 114 182 / 0.08) 1px, transparent 1px) 0 0 / 40px 40px,
+          linear-gradient(90deg, rgb(244 114 182 / 0.08) 1px, transparent 1px) 0 0 / 40px 40px,
+          #0c0a11;
+      }
+      div {
+        position: absolute;
+        left: 72px;
+      }
+      h1 {
+        margin: 24px 0 0;
+        font-size: 58px;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      h1 span {
+        color: #ff6fb5;
+      }
+      p {
+        margin: 0;
+        font-size: 30px;
+        color: #c7c1d1;
+      }
+      small {
+        display: block;
+        margin-top: 56px;
+        font: 16px Silkscreen;
+        text-transform: uppercase;
+        color: #ff6fb5;
+      }
+      img {
+        position: absolute;
+        top: 48px;
+        right: 72px;
+        width: 400px;
+        height: 534px;
+        object-fit: cover;
+        border: 1px solid rgb(244 114 182 / 0.4);
+        border-radius: 8px;
+        box-shadow: 8px 8px 0 rgb(244 114 182 / 0.25);
+      }
+    </style>
+  </head>
+  <body>
+    <div style="top: 150px">
+      <p>Anuradha Tiwari</p>
+      <h1>Building software<br />that solves<br /><span>real problems.</span></h1>
+      <small>portfolio-anuradhatiwari.vercel.app</small>
+    </div>
+    <img src="../public/profile.webp" alt="" />
+  </body>
+</html>

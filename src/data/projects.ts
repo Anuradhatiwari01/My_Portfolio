@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     title: 'Connecto',
     description:
       'Video consultation platform with screen share, consented recording and transcription, chat, guest join, waiting room, session notes and goals.',
-    tags: ['Next.js', 'NestJS', 'LiveKit', 'Prisma', 'PostgreSQL'],
+    tags: ['In progress', 'Next.js', 'NestJS', 'LiveKit', 'Prisma', 'PostgreSQL'],
     githubUrl: `${GITHUB}/Connecto`,
     privateRepo: true,
   },
@@ -40,7 +40,6 @@ export const PROJECTS: Project[] = [
       'Chat assistant for Git and GitHub that explains errors, generates commands and warns before destructive ones.',
     tags: ['React', 'FastAPI', 'Groq', 'Tailwind'],
     githubUrl: `${GITHUB}/GitMate-AI`,
-    privateRepo: true,
     liveUrl: 'https://git-mate-ai-phi.vercel.app',
   },
   {
