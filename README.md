@@ -17,19 +17,6 @@ A single-page developer portfolio with an arcade-style interface: open source wo
 
 </div>
 
-## Contents
-
-- [Highlights](#highlights)
-- [What is on the site](#what-is-on-the-site)
-- [Featured projects](#featured-projects)
-- [Tech stack](#tech-stack)
-- [Architecture](#architecture)
-- [Design system](#design-system)
-- [Getting started](#getting-started)
-- [Editing content](#editing-content)
-- [Deployment](#deployment)
-- [Contact](#contact)
-
 ## Highlights
 
 | Area | What it does |
@@ -56,16 +43,6 @@ A single-page developer portfolio with an arcade-style interface: open source wo
 | **Contact** | Email form, email, GitHub, LinkedIn and location |
 
 > Stats are a manually updated snapshot, and the site shows the date they were taken.
-
-## Featured projects
-
-| Project | About | Built with | Links |
-| --- | --- | --- | --- |
-| **Alarsio** | Offline-first construction operations platform, built by a team | Next.js, TypeScript, Expo, Supabase, PostgreSQL | [Live](https://alarsio.com) · [Code](https://github.com/alarsio-labs/alarsio-web) |
-| **Connecto** *(in progress)* | Video consultation platform with recording, transcription and session notes | Next.js, NestJS, LiveKit, Prisma, PostgreSQL | — |
-| **ContextIQ** *(in progress)* | Question answering over your own documents | Python, PostgreSQL, pgvector | — |
-| **GitMate AI** | Chat assistant for Git and GitHub that warns before destructive commands | React, FastAPI, Groq, Tailwind | [Live](https://git-mate-ai-phi.vercel.app) · [Code](https://github.com/Anuradhatiwari01/GitMate-AI) |
-| **CALC Interpreter** | Small math-style language with a tokenizer, parser and evaluator, built by a team | Java | [Live](https://calc-interpreter-975x.onrender.com) · [Code](https://github.com/Anuradhatiwari01/calc-Interpreter-java) |
 
 ## Tech stack
 
@@ -223,6 +200,4 @@ vercel --prod
 - **LinkedIn:** [anuradha-tiwari2401](https://www.linkedin.com/in/anuradha-tiwari2401/)
 - **GitHub:** [Anuradhatiwari01](https://github.com/Anuradhatiwari01)
 
-## License
 
-MIT
